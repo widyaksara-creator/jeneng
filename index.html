@@ -1505,11 +1505,21 @@
 
     async function initCloudSync() {
       try {
-        if (typeof __firebase_config === "undefined") {
-          updateSyncBadge("● Tersimpan Offline (Lokal)", false);
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        // Konfigurasi Firebase proyek praja-kintaka (fallback jika __firebase_config tidak tersedia)
+        const defaultFirebaseConfig = {
+          apiKey: "AIzaSyB8CcySpCiMr-W0dj_NhG5G5ca51dXIw-g",
+          authDomain: "praja-kintaka.firebaseapp.com",
+          projectId: "praja-kintaka",
+          storageBucket: "praja-kintaka.firebasestorage.app",
+          messagingSenderId: "829057101931",
+          appId: "1:829057101931:web:7c1351eb7f26f44096012e",
+          measurementId: "G-R2EBENQ235"
+        };
+
+        const firebaseConfig =
+          typeof __firebase_config !== "undefined"
+            ? JSON.parse(__firebase_config)
+            : defaultFirebaseConfig;
         const appId = typeof __app_id !== "undefined" ? __app_id : "buat-nama-jawa";
 
         const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, fs] =
@@ -1694,6 +1704,8 @@
       sekar: "ꦱꦼꦏꦂ",
       cempaka: "ꦕꦼꦩ꧀ꦥꦏ",
       sasangka: "ꦱꦱꦁꦏ",
+      amrih: "ꦲꦩꦿꦶꦃ",
+      prasaja: "ꦥꦿꦱꦗ",
       // Taling [e]
       dewi: "ꦢꦺꦮꦶ",
       ken: "ꦏꦺꦤ꧀",
@@ -1742,9 +1754,9 @@
       ghana: "ꦓꦤ",
       ghani: "ꦓꦤꦶ",
       // Rekan & Adopsi Arab
-      syafaat: "ꦱꦾꦔꦠ꧀",
-      "syafa'at": "ꦱꦾꦔꦠ꧀",
-      safaat: "ꦱꦾꦔꦠ꧀",
+      syafaat: "ꦱꦾꦥ꦳ꦔꦠ꧀",
+      "syafa'at": "ꦱꦾꦥ꦳ꦔꦠ꧀",
+      safaat: "ꦱꦾꦥ꦳ꦔꦠ꧀",
       muhammad: "ꦩꦸꦲ꦳ꦩ꧀ꦩꦢ꧀",
       muhamad: "ꦩꦸꦲ꦳ꦩ꧀ꦩꦢ꧀",
       mohammad: "ꦩꦸꦲ꦳ꦩ꧀ꦩꦢ꧀",
@@ -1807,6 +1819,8 @@
       let out = str
         .replace(/[꧋꧈꧉]/g, "")
         .replace(/\s+/g, "");
+      // Konsistensi cakra: setiap pasangan ra (꧀ꦫ) diubah menjadi cakra (ꦿ)
+      out = out.replace(/꧀ꦫ/g, "ꦿ");
       // Aturan arkais: ꦱ꧀ + ꦮ/ꦗ/ꦕ -> ꦯ꧀ + ꦮ/ꦗ/ꦕ
       out = out.replace(/ꦱ꧀([ꦮꦗꦕ])/g, "ꦯ꧀$1");
       // Aturan arkais: ꦱ꧀ + ꦩ -> ꦰ꧀ꦩ (kecuali Laksmana -> ꦭꦏ꧀ꦱ꧀ꦩꦤ)
@@ -1964,7 +1978,7 @@
       { word: "Rahman", aksara: "ꦫꦃꦩꦤ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Maha pengasih, penuh belas kasih kepada sesama", phrase: "penuh kasih sayang kepada sesama makhluk" },
       { word: "Rahmat", aksara: "ꦫꦃꦩꦠ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Kasih sayang, anugerah, dan keberkahan hidup", phrase: "membawa rahmat dan keberkahan bagi sekitar" },
       { word: "Nur", aksara: "ꦤꦸꦂ", gender: "netral", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Cahaya penerang hati dan petunjuk kebenaran", phrase: "menjadi cahaya penerang dalam kebenaran" },
-      { word: "Syafaat", aksara: "ꦱꦾꦔꦠ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Pertolongan, kebaikan, dan pembelaan yang tulus", phrase: "menjadi penolong yang membawa kebaikan" },
+      { word: "Syafaat", aksara: "ꦱꦾꦥ꦳ꦔꦠ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Pertolongan, kebaikan, dan pembelaan yang tulus", phrase: "menjadi penolong yang membawa kebaikan" },
       { word: "Fikri", aksara: "ꦥ꦳ꦶꦏꦿꦶ", gender: "kakung", theme: "kebijaksanaan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Pemikir cerdas yang dalam pertimbangannya", phrase: "dianugerahi kecerdasan pikiran yang jernih" },
       { word: "Fahrul", aksara: "ꦥ꦳ꦃꦫꦸꦭ꧀", gender: "kakung", theme: "kepemimpinan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Kebanggaan yang mulia dan terhormat", phrase: "menjadi kebanggaan keluarga dan masyarakat" },
       { word: "Maulana", aksara: "ꦩꦻꦴꦭꦤ", gender: "kakung", theme: "kebijaksanaan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Diftong)", meaning: "Pelindung, pemimpin, dan guru yang dihormati", phrase: "menjadi pemimpin dan penuntun yang bijaksana" },
@@ -2568,41 +2582,31 @@
               <strong>${item.word}</strong> <span style="color: var(--sogan-muted);">(${formatCleanAksaraName(item.aksara)})</span>
               <div style="font-size: 0.86rem; color: #3D2B1F;">${item.meaning} — <em>${item.sourceLabel}</em></div>
             </div>
-            <button type="button" class="btn-sm btn-danger" onclick="deleteAdminWord(${idx})">🗑 Hapus</button>
+            <div style="display: flex; gap: 0.4rem;">
+              <button type="button" class="btn-sm" onclick="editAdminWord(${idx})">✎ Sunting</button>
+              <button type="button" class="btn-sm btn-danger" onclick="deleteAdminWord(${idx})">🗑 Hapus</button>
+            </div>
           </div>
         `
         )
         .join("");
     }
 
-    function openAdminLoginModal() {
-      document.getElementById("admin-login-error").style.display = "none";
-      document.getElementById("admin-password-input").value = "";
-      document.getElementById("admin-login-modal").classList.add("open");
-      setTimeout(() => document.getElementById("admin-password-input").focus(), 100);
-    }
+    let editingAdminIndex = -1;
 
-    function closeAdminLoginModal() {
-      document.getElementById("admin-login-modal").classList.remove("open");
-    }
-
-    function submitAdminLogin() {
-      const pass = document.getElementById("admin-password-input").value;
-      if (pass === ADMIN_DEFAULT_PASS) {
-        isAdminLoggedIn = true;
-        closeAdminLoginModal();
-        document.getElementById("landing-page").classList.add("hidden");
-        const adminTabBtn = document.getElementById("tab-btn-admin");
-        if (adminTabBtn) {
-          adminTabBtn.style.display = "flex";
-          adminTabBtn.click();
-        }
-        renderAdminDashboard();
-        showToast("Selamat datang di Dasbor Khusus Admin.");
-      } else {
-        document.getElementById("admin-login-error").style.display = "block";
-      }
-    }
+    window.editAdminWord = function (idx) {
+      const target = adminCustomLexicon[idx];
+      if (!target) return;
+      editingAdminIndex = idx;
+      document.getElementById("admin-word-input").value = target.word;
+      document.getElementById("admin-aksara-input").value = formatCleanAksaraName(target.aksara);
+      document.getElementById("admin-gender-input").value = target.gender || "netral";
+      document.getElementById("admin-source-input").value = target.sourceType || "bausastra";
+      document.getElementById("admin-meaning-input").value = target.meaning || "";
+      document.getElementById("btn-admin-add-word").textContent = "✓ Simpan Perubahan (Offline & Online)";
+      document.getElementById("admin-word-input").focus();
+      showToast(`Menyunting kosakata "${target.word}".`);
+    };
 
     window.deleteAdminWord = async function (idx) {
       const target = adminCustomLexicon[idx];
@@ -2617,8 +2621,47 @@
       if (typeof window.deleteAdminWordFromCloud === "function") {
         await window.deleteAdminWordFromCloud(target.word);
       }
-      showToast(`Kosakata "${target.word}" dihapus (offline & online).`);
+      showToast(`Kosakata "${target.word}" telah dihapus.`);
     };
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById("admin-login-modal");
+      const input = document.getElementById("admin-password-input");
+      const error = document.getElementById("admin-login-error");
+      if (!modal) return;
+      if (error) error.style.display = "none";
+      if (input) input.value = "";
+      modal.classList.add("open");
+      setTimeout(() => {
+        if (input) input.focus();
+      }, 60);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById("admin-login-modal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function submitAdminLogin() {
+      const input = document.getElementById("admin-password-input");
+      const error = document.getElementById("admin-login-error");
+      const val = input ? input.value.trim() : "";
+      if (val === ADMIN_DEFAULT_PASS) {
+        isAdminLoggedIn = true;
+        closeAdminLoginModal();
+        const landing = document.getElementById("landing-page");
+        if (landing) landing.classList.add("hidden");
+        const adminTabBtn = document.getElementById("tab-btn-admin");
+        if (adminTabBtn) {
+          adminTabBtn.style.display = "flex";
+          adminTabBtn.click();
+        }
+        renderAdminDashboard();
+        showToast("Selamat datang di Dasbor Khusus Admin.");
+      } else {
+        if (error) error.style.display = "block";
+      }
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       loadAdminCustomLexicon();
@@ -2657,10 +2700,6 @@
           return;
         }
         const word = capitalizeWord(rawWord);
-        if (JAVANESE_LEXICON.some(l => l.word.toLowerCase() === word.toLowerCase())) {
-          showToast(`Kata "${word}" sudah ada di leksikon.`);
-          return;
-        }
         const sourceLabels = {
           bausastra: "Bausastra Jawa (Poerwadarminta)",
           kuno: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)",
@@ -2678,6 +2717,42 @@
           phrase: `memancarkan makna ${meaning.toLowerCase()}`,
           isAdminAdded: true
         };
+
+        if (editingAdminIndex >= 0 && adminCustomLexicon[editingAdminIndex]) {
+          const oldWord = adminCustomLexicon[editingAdminIndex].word;
+          adminCustomLexicon[editingAdminIndex] = newItem;
+          const lexIdx = JAVANESE_LEXICON.findIndex(
+            l => l.word.toLowerCase() === oldWord.toLowerCase() && l.isAdminAdded
+          );
+          if (lexIdx !== -1) JAVANESE_LEXICON[lexIdx] = newItem;
+          else JAVANESE_LEXICON.push(newItem);
+
+          saveAdminCustomLexicon();
+          renderGlossary();
+          let syncedOnline = false;
+          if (typeof window.deleteAdminWordFromCloud === "function" && oldWord.toLowerCase() !== word.toLowerCase()) {
+            await window.deleteAdminWordFromCloud(oldWord);
+          }
+          if (typeof window.syncAdminWordToCloud === "function") {
+            syncedOnline = await window.syncAdminWordToCloud(newItem);
+          }
+          editingAdminIndex = -1;
+          document.getElementById("btn-admin-add-word").textContent = "+ Tambahkan ke Leksikon";
+          document.getElementById("admin-word-input").value = "";
+          document.getElementById("admin-aksara-input").value = "";
+          document.getElementById("admin-meaning-input").value = "";
+          showToast(
+            syncedOnline
+              ? `✓ Suntingan "${word}" langsung tersimpan (Offline & Online)!`
+              : `✓ Suntingan "${word}" tersimpan di lokal (Offline)!`
+          );
+          return;
+        }
+
+        if (JAVANESE_LEXICON.some(l => l.word.toLowerCase() === word.toLowerCase())) {
+          showToast(`Kata "${word}" sudah ada di leksikon.`);
+          return;
+        }
         adminCustomLexicon.push(newItem);
         JAVANESE_LEXICON.push(newItem);
         saveAdminCustomLexicon();
