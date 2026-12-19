@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BUAT NAMA JAWA — Generator Nama Jawa (Full Offline)</title>
+  <title>BUAT NAMA JAWA — Generator Nama Jawa</title>
   <style>
     /* ==========================================================================
        VARIABEL WARNA & ESTETIKA KLASIK JAWA (SOGAN, PRADA EMAS, DLUWANG)
@@ -866,15 +866,237 @@
         color: #2C1A11 !important;
       }
     }
+
+    /* ==========================================================================
+       LANDING PAGE, MODAL LOGIN ADMIN, & DASBOR KHUSUS ADMIN
+       ========================================================================== */
+    .landing-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(184, 134, 11, 0.12), transparent 45%),
+        linear-gradient(160deg, #1E110B 0%, #3A2216 55%, #23140D 100%);
+      color: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .landing-overlay.hidden {
+      display: none !important;
+    }
+
+    .landing-card {
+      width: 100%;
+      max-width: 780px;
+      background: rgba(255, 253, 249, 0.06);
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .landing-aksara {
+      font-family: 'Noto Sans Javanese', 'Javanese Text', 'Tuladha Jejeg', var(--font-serif);
+      font-size: clamp(1.35rem, 3.8vw, 2.2rem);
+      color: #F6E299;
+      line-height: 1.95;
+      margin: 0.9rem auto 0.65rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px dashed rgba(212, 175, 55, 0.5);
+      border-radius: var(--radius-md);
+      word-break: break-word;
+    }
+
+    .landing-latin-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #EBD8BE;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .landing-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      letter-spacing: 0.06em;
+      color: #FFFDF8;
+      margin-bottom: 0.45rem;
+    }
+
+    .landing-desc {
+      color: #E5D4BE;
+      font-size: 0.96rem;
+      max-width: 600px;
+      margin: 0 auto 1.9rem;
+    }
+
+    .landing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+    }
+
+    .btn-landing-user {
+      padding: 0.9rem 1.8rem;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #24140B;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(184, 134, 11, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-landing-user:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(184, 134, 11, 0.48);
+    }
+
+    .btn-landing-admin {
+      padding: 0.9rem 1.65rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background: rgba(255, 253, 249, 0.08);
+      color: #FFFDF8;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-landing-admin:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    /* Modal Login Admin */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 6000;
+      background: rgba(20, 11, 7, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      color: var(--sogan-dark);
+      border: 2px solid var(--prada-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Admin Dashboard */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stat-box {
+      background: #FFFEFA;
+      border: 1px solid var(--border-kawung);
+      border-top: 3px solid var(--prada-gold);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--sogan-primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--sogan-muted);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
 
+  <!-- ======================================================================
+       LANDING PAGE (HALAMAN PEMBUKA AKSARA JAWA)
+       ====================================================================== -->
+  <section id="landing-page" class="landing-overlay" aria-label="Halaman Pembuka Buat Nama Jawa">
+    <div class="landing-card">
+      <div class="offline-badge" style="margin-bottom: 0.7rem;">
+        <span class="offline-dot"></span>
+        ꦱꦼꦠꦾꦲꦩꦿꦶꦃꦥꦿꦱꦗ
+      </div>
+      <h1 class="landing-title">BUAT NAMA JAWA</h1>
+      <div class="landing-aksara" aria-label="Sugeng rawuh para sutresna kabudayan Jawa">
+        ꦱꦸꦒꦼꦁꦫꦮꦸꦃꦥꦫꦱꦸꦠꦽꦱ꧀ꦤꦏꦧꦸꦢꦪꦤ꧀ꦗꦮ
+      </div>
+      <p class="landing-latin-sub">“Selamat Datang Para Pecinta Kebudayaan Jawa”</p>
+      <p class="landing-desc">
+        Aplikasi mandiri perangkai &amp; pengarti nama Jawa berbasis <em>Bausastra Jawa</em>, <em>Kamus Jawa Kuno / Sanskerta</em>, serta khazanah serapan Arab dan Eropa lengkap dengan alih aksara Jawa <em>Scripto Continua</em>.
+      </p>
+      <div class="landing-actions">
+        <button type="button" id="btn-enter-user" class="btn-landing-user">
+          ✦ Masuk sebagai Pengguna
+        </button>
+        <button type="button" id="btn-open-admin-login" class="btn-landing-admin">
+          🔐 Masuk Admin
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="admin-login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-card">
+      <h3 id="admin-modal-title" style="font-family: var(--font-serif); color: var(--sogan-primary); margin-bottom: 0.45rem;">
+        🔐 Login Dasbor Admin
+      </h3>
+      <p style="font-size: 0.86rem; color: var(--sogan-muted); margin-bottom: 1rem;">
+        Masukkan kata sandi pengelola untuk mengakses dasbor manajemen leksikon.
+      </p>
+      <div class="form-group" style="margin-bottom: 0.85rem;">
+        <label for="admin-password-input">Kata Sandi Admin</label>
+        <input type="password" id="admin-password-input" class="form-control" placeholder="Masukkan password admin..." autocomplete="off" />
+      </div>
+      <p id="admin-login-error" style="color: var(--danger-red); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.85rem; display: none;">
+        Kata sandi tidak sesuai. Silakan coba lagi.
+      </p>
+      <div style="display: flex; gap: 0.6rem; justify-content: flex-end;">
+        <button type="button" id="btn-cancel-admin-login" class="btn-secondary">Batal</button>
+        <button type="button" id="btn-submit-admin-login" class="btn-gold">Masuk Dasbor</button>
+      </div>
+    </div>
+  </div>
+
   <!-- HEADER UTAMA -->
   <header>
-    <div class="offline-badge" title="Aplikasi berjalan penuh di peramban tanpa memerlukan koneksi internet">
+    <div class="offline-badge" title="Aplikasi berjalan penuh di peramban dengan atau tanpa memerlukan koneksi internet">
       <span class="offline-dot"></span>
-      Mas Lurah Dwija Prasetya Prasaja
+      ꦱꦼꦠꦾꦲꦩꦿꦶꦃꦥꦿꦱꦗ
     </div>
     <h1>BUAT NAMA JAWA</h1>
     <p class="subtitle">
@@ -885,6 +1107,14 @@
       <span>❖ Asma Kinarya Japa — Nama adalah Untaian Doa ❖</span>
       <span class="ornament-line"></span>
     </div>
+    <div style="margin-top: 0.85rem; display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+      <button type="button" id="btn-back-landing" class="btn-sm" style="background: rgba(255,253,249,0.12); color: #F6E299; border-color: rgba(212,175,55,0.45);">
+        ⌂ Halaman Pembuka
+      </button>
+      <button type="button" id="btn-header-admin" class="btn-sm" style="background: rgba(255,253,249,0.12); color: #FFFDF8; border-color: rgba(212,175,55,0.45);">
+        🔐 Mode Admin
+      </button>
+    </div>
   </header>
 
   <main class="container">
@@ -893,11 +1123,17 @@
       <button class="tab-btn active" data-tab="generator" role="tab" aria-selected="true">
         ✦ Rangkai Nama
       </button>
+      <button class="tab-btn" data-tab="analyzer" role="tab" aria-selected="false">
+        🔍 Artikan Nama
+      </button>
       <button class="tab-btn" data-tab="glossary" role="tab" aria-selected="false">
         📖 Pustaka Jawa <span class="badge-count" id="glossary-count-badge"></span>
       </button>
       <button class="tab-btn" data-tab="favorites" role="tab" aria-selected="false">
         ★ Nama Tersimpan <span class="badge-count" id="fav-count-badge">0</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-admin" data-tab="admin" role="tab" aria-selected="false" style="display: none;">
+        🛡 Dasbor Admin
       </button>
     </nav>
 
@@ -1033,7 +1269,64 @@
     </section>
 
     <!-- ======================================================================
-         TAB 2: KAMUS / GLOSARIUM PUSTAKA TERVALIDASI
+         TAB 2: ANALISIS & ARTI NAMA (OFFLINE)
+         ====================================================================== -->
+    <section id="tab-analyzer" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔍 Artikan Rangkaian Nama</h2>
+          <span style="font-size: 0.82rem; color: var(--sogan-muted);">Analisis korpus Bausastra Jawa, Jawa Kuno, Sanskerta, Arab &amp; Eropa</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="analyze-name-input">Masukkan Nama Lengkap atau Satuan (Contoh: <em>Surya Wijaya Kusuma</em>, <em>Anisa Nareswari</em>, atau <em>Kumara</em>):</label>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <input
+              type="text"
+              id="analyze-name-input"
+              class="form-control"
+              style="flex: 1; min-width: 240px;"
+              placeholder="Ketik nama yang ingin diartikan..."
+              maxlength="80"
+            />
+            <button type="button" id="btn-analyze-name" class="btn-primary" style="width: auto; padding: 0.72rem 1.4rem; font-size: 0.98rem;">
+              🔍 Telusuri Arti
+            </button>
+          </div>
+        </div>
+
+        <div id="analyzer-result-area" style="display: none; margin-top: 1.25rem;">
+          <article class="main-result-card" style="margin-bottom: 0;">
+            <div class="recommended-name-display" id="analyzer-full-name" style="font-size: clamp(1.55rem, 4vw, 2.25rem);"></div>
+            <div class="aksara-main-box">
+              <div class="aksara-jawa-main" id="analyzer-aksara-jawa"></div>
+              <div class="aksara-caption">
+                Aksara Jawa • Paugeran Simplified KAJ I Yogyakarta 2021 (<em>Scripto Continua</em>)
+              </div>
+            </div>
+
+            <div class="word-breakdown-grid" id="analyzer-word-breakdown" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"></div>
+
+            <div class="philosophy-box">
+              <div class="philosophy-label">❖ Sintesis Makna &amp; Doa Keseluruhan</div>
+              <p class="philosophy-text" id="analyzer-philosophy-text"></p>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn-gold" id="btn-save-analyzed">
+                ★ Simpan ke Favorit
+              </button>
+              <button type="button" class="btn-secondary" id="btn-copy-analyzed">
+                📋 Salin Hasil Arti
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: KAMUS / GLOSARIUM PUSTAKA TERVALIDASI
          ====================================================================== -->
     <section id="tab-glossary" class="tab-panel">
       <div class="card">
@@ -1097,6 +1390,88 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         TAB 5: DASBOR KHUSUS ADMIN (TERPROTEKSI PASSWORD)
+         ====================================================================== -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛡 Dasbor Khusus Admin</h2>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span id="admin-sync-badge" class="pill" style="font-size: 0.76rem;">
+              ● Mode Offline (Lokal)
+            </span>
+            <button type="button" id="btn-admin-export-json" class="btn-secondary" style="font-size: 0.8rem; padding: 0.45rem 0.75rem;">
+              ⬇ Ekspor JSON
+            </button>
+            <button type="button" id="btn-admin-logout" class="btn-secondary btn-danger">
+              ↪ Keluar Mode Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="admin-stat-total">0</div>
+            <div class="stat-label">Total Kosakata Leksikon</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="admin-stat-custom">0</div>
+            <div class="stat-label">Tambahan Khusus Admin</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="admin-stat-favs">0</div>
+            <div class="stat-label">Nama Tersimpan (Favorit)</div>
+          </div>
+        </div>
+
+        <div class="custom-word-box" style="margin-bottom: 1.35rem;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.08rem; color: var(--sogan-primary); margin-bottom: 0.75rem;">
+            + Tambah Kosakata Baru ke Leksikon Lokal
+          </h3>
+          <div class="form-grid" style="margin-bottom: 0.75rem;">
+            <div class="form-group">
+              <label for="admin-word-input">Kata Latin</label>
+              <input type="text" id="admin-word-input" class="form-control" placeholder="Contoh: Pratama" />
+            </div>
+            <div class="form-group">
+              <label for="admin-aksara-input">Aksara Jawa (Opsional)</label>
+              <input type="text" id="admin-aksara-input" class="form-control" placeholder="Otomatis jika dikosongkan" />
+            </div>
+            <div class="form-group">
+              <label for="admin-gender-input">Gender</label>
+              <select id="admin-gender-input" class="form-control">
+                <option value="netral">Netral</option>
+                <option value="kakung">Kakung</option>
+                <option value="putri">Putri</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="admin-source-input">Kategori Sumber</label>
+              <select id="admin-source-input" class="form-control">
+                <option value="bausastra">Bausastra Jawa (Poerwadarminta)</option>
+                <option value="kuno">Kamus Jawa Kuno / Sanskerta (Zoetmulder)</option>
+                <option value="arab">Adopsi Arab – Jawa</option>
+                <option value="eropa">Adopsi Eropa – Jawa</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="admin-meaning-input">Arti / Makna Leksikon</label>
+            <input type="text" id="admin-meaning-input" class="form-control" placeholder="Contoh: Yang pertama, utama, dan terunggul" />
+          </div>
+          <button type="button" id="btn-admin-add-word" class="btn-gold">
+            + Tambahkan ke Leksikon
+          </button>
+        </div>
+
+        <h3 style="font-family: var(--font-serif); font-size: 1.08rem; color: var(--sogan-primary); margin-bottom: 0.65rem;">
+          Daftar Kosakata Tambahan Admin
+        </h3>
+        <div id="admin-custom-list"></div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1107,6 +1482,125 @@
   <!-- Wadah Notifikasi Toast -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
+  <script type="module">
+    /**
+     * ============================================================================
+     * MODUL SINKRONISASI CLOUD (FIRESTORE) OPSIONAL UNTUK MODE ONLINE
+     * Tetap berjalan mulus 100% offline apabila tidak ada koneksi / konfigurasi
+     * ============================================================================
+     */
+    let cloudDb = null;
+    let cloudUser = null;
+    let cloudCollectionRef = null;
+    let firestoreApi = null;
+
+    function updateSyncBadge(text, isOnline) {
+      const badge = document.getElementById("admin-sync-badge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.style.background = isOnline ? "#E6F0E8" : "var(--prada-bg)";
+      badge.style.color = isOnline ? "#2E5A36" : "var(--sogan-primary)";
+      badge.style.borderColor = isOnline ? "#94C29C" : "rgba(184, 134, 11, 0.3)";
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          updateSyncBadge("● Tersimpan Offline (Lokal)", false);
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== "undefined" ? __app_id : "buat-nama-jawa";
+
+        const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, fs] =
+          await Promise.all([
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+          ]);
+
+        firestoreApi = fs;
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        cloudDb = fs.getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+
+        if (!cloudUser) return;
+
+        // RULE 1: Gunakan path publik standar /artifacts/{appId}/public/data/{collectionName}
+        cloudCollectionRef = fs.collection(cloudDb, "artifacts", appId, "public", "data", "admin_lexicon");
+        updateSyncBadge("● Tersinkron Online & Offline", true);
+
+        // Listener real-time tanpa query kompleks (RULE 2)
+        fs.onSnapshot(
+          cloudCollectionRef,
+          snapshot => {
+            const cloudItems = [];
+            snapshot.forEach(docSnap => {
+              const data = docSnap.data();
+              if (data && data.word) {
+                cloudItems.push({ ...data, isAdminAdded: true });
+              }
+            });
+
+            if (typeof window.mergeCloudAdminLexicon === "function") {
+              window.mergeCloudAdminLexicon(cloudItems);
+            }
+          },
+          () => {
+            updateSyncBadge("● Tersimpan Offline (Lokal)", false);
+          }
+        );
+      } catch (err) {
+        updateSyncBadge("● Tersimpan Offline (Lokal)", false);
+      }
+    }
+
+    window.syncAdminWordToCloud = async function (item) {
+      if (!cloudUser || !cloudCollectionRef || !firestoreApi) return false;
+      try {
+        const docId = item.word.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+        const docRef = firestoreApi.doc(cloudCollectionRef, docId);
+        await firestoreApi.setDoc(docRef, {
+          word: item.word,
+          aksara: item.aksara,
+          gender: item.gender,
+          theme: item.theme,
+          sourceType: item.sourceType,
+          sourceLabel: item.sourceLabel,
+          meaning: item.meaning,
+          phrase: item.phrase,
+          isAdminAdded: true,
+          updatedAt: Date.now()
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+
+    window.deleteAdminWordFromCloud = async function (word) {
+      if (!cloudUser || !cloudCollectionRef || !firestoreApi) return false;
+      try {
+        const docId = word.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+        const docRef = firestoreApi.doc(cloudCollectionRef, docId);
+        await firestoreApi.deleteDoc(docRef);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+
+    initCloudSync();
+  </script>
+
   <script>
     /**
      * ============================================================================
@@ -1114,8 +1608,13 @@
      * ============================================================================
      */
     const STORAGE_KEY = "buat_nama_jawa_favs_v1";
+    const ADMIN_CUSTOM_LEXICON_KEY = "buat_nama_jawa_admin_lexicon_v1";
+    const ADMIN_DEFAULT_PASS = "wongsayuk";
+    let isAdminLoggedIn = false;
+    let adminCustomLexicon = [];
     let currentMainCombo = null;
     let currentAlternatives = [];
+    let currentAnalyzedCombo = null;
     let favorites = [];
 
     const GENDER_LABELS = {
@@ -1177,35 +1676,16 @@
 
     /**
      * ============================================================================
-     * TRANSLITERASI AKSARA JAWA (PAUGERAN SIMPLIFIED KAJ I YOGYAKARTA 2021)
-     * Mendukung Scripto Continua (penggabungan pasangan otomatis antarkata),
-     * pembedaan [e] pepet vs [e] taling, Pa Cerek (ꦉ), Nga Lelet (ꦊ),
-     * Aksara Mahaprana, Aksara Rekan (adopsi Arab), Diftong, serta akhiran -y/-ie.
+     * MESIN TRANSLITERASI AKSARA JAWA (PAUGERAN SIMPLIFIED KAJ I 2021)
+     * - Scripto Continua (tanpa spasi antarkata)
+     * - Konsisten tanpa adeg-adeg [꧋], pada lingsa [꧈], dan pada lungsi [꧉]
+     * - Mendukung Pepet, Taling, Pa Cerek, Nga Lelet, Mahaprana, Rekan, Diftong
+     * - Aturan arkais: ꦱ + pasangan ꦮ/ꦗ/ꦕ -> ꦯ, ꦱ + pasangan ꦩ -> ꦰ
+     *   (dengan pengecualian Laksmana -> ꦭꦏ꧀ꦱ꧀ꦩꦤ dan Cempaka -> ꦕꦼꦩ꧀ꦥꦏ)
      * ============================================================================
      */
-    const AKSARA_BASE = {
-      h: "ꦲ", n: "ꦤ", c: "ꦕ", r: "ꦫ", k: "ꦏ",
-      d: "ꦢ", t: "ꦠ", s: "ꦱ", w: "ꦮ", l: "ꦭ",
-      p: "ꦥ", dh: "ꦝ", j: "ꦗ", y: "ꦪ", ny: "ꦚ",
-      m: "ꦩ", g: "ꦒ", b: "ꦧ", th: "ꦛ", ng: "ꦔ"
-    };
-
-    const SANDHANGAN_VOWEL = {
-      a: "",
-      i: "ꦶ",
-      u: "ꦸ",
-      e: "ꦺ",
-      é: "ꦺ",
-      è: "ꦺ",
-      ê: "ꦼ",
-      o: "ꦺꦴ"
-    };
-
-    // Kamus Pemetaan Ortografi Khusus (KAJ I 2021 + Pedoman Khusus Nama)
-    // Bentuk dasar (ending dengan sigeg masih memakai pangkon/layar/wignyan/cecak)
-    // agar saat digabung dalam Scripto Continua dapat melebur otomatis ke kata berikutnya.
     const SPECIAL_AKSARA_LEXICON = {
-      // --- Unsur [e] pepet (ꦼ) ---
+      // Pepet [e]
       setya: "ꦱꦼꦠꦾ",
       setyawati: "ꦱꦼꦠꦾꦮꦠꦶ",
       kerta: "ꦏꦼꦂꦠ",
@@ -1213,8 +1693,8 @@
       wening: "ꦮꦼꦤꦶꦁ",
       sekar: "ꦱꦼꦏꦂ",
       cempaka: "ꦕꦼꦩ꧀ꦥꦏ",
-
-      // --- Unsur [e] taling (ꦺ) ---
+      sasangka: "ꦱꦱꦁꦏ",
+      // Taling [e]
       dewi: "ꦢꦺꦮꦶ",
       ken: "ꦏꦺꦤ꧀",
       peni: "ꦥꦺꦤꦶ",
@@ -1232,21 +1712,13 @@
       nareswara: "ꦤꦫꦺꦯ꧀ꦮꦫ",
       maheswara: "ꦩꦲꦺꦯ꧀ꦮꦫ",
       maheswari: "ꦩꦲꦺꦯ꧀ꦮꦫꦶ",
-      prameswari: "ꦥꦿꦩꦺꦯ꧀ꦮꦫꦶ",
-      prabaswara: "ꦥꦿꦧꦯ꧀ꦮꦫ",
-      indraswari: "ꦲꦶꦤ꧀ꦢꦿꦯ꧀ꦮꦫꦶ",
-      niscala: "ꦤꦶꦯ꧀ꦕꦭ",
-      laksmana: "ꦭꦏ꧀ꦱ꧀ꦩꦤ",
-      bhisma: "ꦨꦶꦰ꧀ꦩ",
-      bisma: "ꦨꦶꦰ꧀ꦩ",
       senapati: "ꦱꦺꦤꦥꦠꦶ",
       leli: "ꦭꦺꦭꦶ",
       meli: "ꦩꦺꦭꦶ",
       seli: "ꦱꦺꦭꦶ",
       sela: "ꦱꦺꦭ",
       narendra: "ꦤꦫꦺꦤ꧀ꦢꦿ",
-
-      // --- Unsur Pa Cerek (ꦉ) ---
+      // Pa Cerek
       retna: "ꦉꦠ꧀ꦤ",
       respati: "ꦉꦱ꧀ꦥꦠꦶ",
       resmi: "ꦉꦰ꧀ꦩꦶ",
@@ -1257,20 +1729,19 @@
       resi: "ꦉꦱꦶ",
       redi: "ꦉꦢꦶ",
       reja: "ꦉꦗ",
-
-      // --- Unsur Nga Lelet (ꦊ) ---
+      // Nga Lelet
       lestari: "ꦊꦱ꧀ꦠꦫꦶ",
       lembu: "ꦊꦩ꧀ꦧꦸ",
       lembayung: "ꦊꦩ꧀ꦧꦪꦸꦁ",
-
-      // --- Unsur Mahaprana ---
+      // Mahaprana & Arkais
       sri: "ꦯꦿꦶ",
       bhawana: "ꦨꦮꦤ",
       bhakti: "ꦨꦏ꧀ꦠꦶ",
+      bhisma: "ꦨꦶꦰ꧀ꦩ",
+      laksmana: "ꦭꦏ꧀ꦱ꧀ꦩꦤ",
       ghana: "ꦓꦤ",
       ghani: "ꦓꦤꦶ",
-
-      // --- Unsur Rekan & Adopsi Bahasa Arab ---
+      // Rekan & Adopsi Arab
       syafaat: "ꦱꦾꦔꦠ꧀",
       "syafa'at": "ꦱꦾꦔꦠ꧀",
       safaat: "ꦱꦾꦔꦠ꧀",
@@ -1282,8 +1753,8 @@
       noer: "ꦤꦸꦂ",
       rahman: "ꦫꦃꦩꦤ꧀",
       rohman: "ꦫꦃꦩꦤ꧀",
-      rachaman: "ꦫꦃꦩꦤ꧀",
       rachman: "ꦫꦃꦩꦤ꧀",
+      rachaman: "ꦫꦃꦩꦤ꧀",
       rochman: "ꦫꦃꦩꦤ꧀",
       rahmat: "ꦫꦃꦩꦠ꧀",
       rohmat: "ꦫꦃꦩꦠ꧀",
@@ -1297,8 +1768,14 @@
       fikrie: "ꦥ꦳ꦶꦏꦿꦶ",
       fahrul: "ꦥ꦳ꦃꦫꦸꦭ꧀",
       fachrul: "ꦥ꦳ꦃꦫꦸꦭ꧀",
-
-      // --- Unsur Diftong ---
+      hakim: "ꦲ꦳ꦏꦶꦩ꧀",
+      ihsan: "ꦆꦃꦱꦤ꧀",
+      fajar: "ꦥ꦳ꦗꦂ",
+      aminah: "ꦄꦩꦶꦤꦃ",
+      fatimah: "ꦥ꦳ꦠꦶꦩꦃ",
+      latifah: "ꦭꦠꦶꦥ꦳ꦃ",
+      zahra: "ꦗ꦳ꦃꦫ",
+      // Diftong
       laili: "ꦭꦻꦭꦶ",
       laily: "ꦭꦻꦭꦶ",
       laila: "ꦭꦻꦭ",
@@ -1306,741 +1783,309 @@
       kayla: "ꦏꦻꦭ",
       kaila: "ꦏꦻꦭ",
       maulana: "ꦩꦻꦴꦭꦤ",
-
-      // --- Tambahan Adopsi & Adaptasi Arab - Jawa ---
-      hakim: "ꦲ꦳ꦏꦶꦩ꧀",
-      amin: "ꦄꦩꦶꦤ꧀",
-      aminah: "ꦄꦩꦶꦤꦃ",
-      zahra: "ꦗ꦳ꦃꦫ",
-      zahira: "ꦗ꦳ꦲꦶꦫ",
-      fajar: "ꦥ꦳ꦗꦂ",
-      fatimah: "ꦥ꦳ꦠꦶꦩꦃ",
-      farhan: "ꦥ꦳ꦂꦲꦤ꧀",
-      fauzan: "ꦥ꦳ꦻꦴꦗ꦳ꦤ꧀",
-      hafidz: "ꦲꦥ꦳ꦶꦢ꦳꧀",
-      hidayat: "ꦲꦶꦢꦪꦠ꧀",
-      ihsan: "ꦆꦃꦱꦤ꧀",
-      ilham: "ꦆꦭ꧀ꦲꦩ꧀",
-      khalid: "ꦏ꦳ꦭꦶꦢ꧀",
-      khairul: "ꦏ꦳ꦻꦫꦸꦭ꧀",
-      latifah: "ꦭꦠꦶꦥ꦳ꦃ",
-      nabila: "ꦤꦧꦶꦭ",
-      nadia: "ꦤꦢꦶꦪ",
-      najwa: "ꦤꦗ꧀ꦮ",
-      raihan: "ꦫꦻꦲꦤ꧀",
-      rizki: "ꦫꦶꦗ꦳꧀ꦏꦶ",
-      rizky: "ꦫꦶꦗ꦳꧀ꦏꦶ",
-      salma: "ꦱꦭ꧀ꦩ",
-      salsabila: "ꦱꦭ꧀ꦱꦧꦶꦭ",
-      sulaiman: "ꦱꦸꦭꦻꦩꦤ꧀",
-      syarif: "ꦱꦾꦫꦶꦥ꦳꧀",
-      syarifah: "ꦱꦾꦫꦶꦥ꦳ꦃ",
-      taufik: "ꦠꦻꦴꦥ꦳ꦶꦏ꧀",
-      umar: "ꦈꦩꦂ",
-      zaki: "ꦗ꦳ꦏꦶ",
-      zainal: "ꦗ꦳ꦻꦤꦭ꧀",
-
-      // --- Tambahan Adopsi & Adaptasi Eropa - Jawa ---
-      clara: "ꦏ꧀ꦭꦫ",
-      klara: "ꦏ꧀ꦭꦫ",
+      // Serapan Eropa
       christina: "ꦏꦿꦶꦱ꧀ꦠꦶꦤ",
       kristina: "ꦏꦿꦶꦱ꧀ꦠꦶꦤ",
-      kristianto: "ꦏꦿꦶꦱ꧀ꦠꦶꦪꦤ꧀ꦠꦺꦴ",
       stefanus: "ꦱ꧀ꦠꦺꦥ꦳ꦤꦸꦱ꧀",
       viktor: "ꦮ꦳ꦶꦏ꧀ꦠꦺꦴꦂ",
-      victor: "ꦮ꦳ꦶꦏ꧀ꦠꦺꦴꦂ",
       yohanes: "ꦪꦺꦴꦲꦤꦼꦱ꧀",
-      helena: "ꦲꦺꦭꦺꦤ",
       fabian: "ꦥ꦳ꦧꦶꦪꦤ꧀",
-      silvia: "ꦱꦶꦭ꧀ꦮ꦳ꦶꦪ",
-      fransiskus: "ꦥ꦳ꦿꦤ꧀ꦱꦶꦱ꧀ꦏꦸꦱ꧀",
-      natasya: "ꦤꦠꦯ",
       gabriel: "ꦒꦧꦿꦶꦪꦺꦭ꧀",
       rafael: "ꦫꦥ꦳ꦲꦺꦭ꧀",
-      benediktus: "ꦧꦺꦤꦺꦢꦶꦏ꧀ꦠꦸꦱ꧀",
-      elisabet: "ꦌꦭꦶꦱꦧꦺꦠ꧀",
-      veronika: "ꦮ꦳ꦺꦫꦺꦴꦤꦶꦏ",
       albertus: "ꦄꦭ꧀ꦧꦺꦂꦠꦸꦱ꧀",
       felix: "ꦥ꦳ꦺꦭꦶꦑ꦳꧀",
-      aurelia: "ꦎꦴꦫꦺꦭꦶꦪ"
+      helena: "ꦲꦺꦭꦺꦤ",
+      silvia: "ꦱꦶꦭ꧀ꦮ꦳ꦶꦪ",
+      veronika: "ꦮ꦳ꦺꦫꦺꦴꦤꦶꦏ",
+      aurelia: "ꦎꦴꦫꦺꦭꦶꦪ",
+      natasya: "ꦤꦠꦯ",
+      kumara: "ꦏꦸꦩꦫ"
     };
 
-    function transliterateSingleWord(wordRaw) {
-      if (!wordRaw) return "";
-      const cleanedKey = wordRaw.toLowerCase().replace(/[^a-z']/g, "");
-      if (SPECIAL_AKSARA_LEXICON[cleanedKey]) {
-        return SPECIAL_AKSARA_LEXICON[cleanedKey];
-      }
-
-      let s = cleanedKey.replace(/'/g, "");
-      if (!s) return "";
-
-      // Aturan akhiran terbaca [i] yang ditulis -y atau -ie -> diperlakukan sama (wulu)
-      s = s.replace(/ie$/, "i").replace(/y$/, "i");
-
-      // Konsistensi akar kata "setya" menggunakan [e] pepet (ꦱꦼꦠꦾ)
-      s = s.replace(/^setya/, "sêtya");
-      // Konsistensi "cempaka" menggunakan [e] pepet dan sigeg m (ꦕꦼꦩ꧀ꦥꦏ)
-      s = s.replace(/^cempaka/, "cêmpaka");
-
-      // Normalisasi gugus nasal-palatal Jawa (nj -> nyj, nc -> nyc)
-      s = s.replace(/nj/g, "nyj").replace(/nc/g, "nyc");
-
-      // Awalan re- pada kosakata Jawa umum (pa cerek) & le- (nga lelet)
-      s = s.replace(/^re(?=[bcdfgjklmnpqrstvwxyz])/, "RÊ");
-      s = s.replace(/^le(?=[bcdfgjklmnpqrstvwxyz])/, "LÊ");
-
-      let out = "";
-      let i = 0;
-
-      const matchConsonant = (str, idx) => {
-        const two = str.slice(idx, idx + 2);
-        if (["dh", "th", "ny", "ng", "bh", "gh", "kh", "dz", "sy", "sh"].includes(two)) {
-          return { key: two, len: 2 };
-        }
-        const one = str[idx];
-        if (AKSARA_BASE[one] || one === "f" || one === "v" || one === "z") {
-          return { key: one, len: 1 };
-        }
-        return null;
-      };
-
-      const renderConsonantGlyph = key => {
-        if (key === "bh") return "ꦨ";
-        if (key === "gh") return "ꦓ";
-        if (key === "kh") return "ꦏ꦳";
-        if (key === "dz") return "ꦢ꦳";
-        if (key === "f" || key === "v") return "ꦥ꦳";
-        if (key === "z") return "ꦗ꦳";
-        if (key === "sy" || key === "sh") return "ꦱꦾ";
-        return AKSARA_BASE[key] || "";
-      };
-
-      const isVowel = ch => ["a", "i", "u", "e", "o", "ê"].includes(ch);
-
-      while (i < s.length) {
-        if (s.slice(i, i + 2) === "RÊ") {
-          out += "ꦉ";
-          i += 2;
-          continue;
-        }
-        if (s.slice(i, i + 2) === "LÊ") {
-          out += "ꦊ";
-          i += 2;
-          continue;
-        }
-
-        const ch = s[i];
-
-        // Diftong ai -> dirga mure (ꦻ), au -> dirga mure + tarung (ꦻꦴ)
-        if (s.slice(i, i + 2) === "ai") {
-          out += AKSARA_BASE.h + "ꦻ";
-          i += 2;
-          continue;
-        }
-        if (s.slice(i, i + 2) === "au") {
-          out += AKSARA_BASE.h + "ꦻꦴ";
-          i += 2;
-          continue;
-        }
-
-        // Vokal mandiri di awal kata / setelah vokal lain menggunakan 'ha' + sandhangan
-        if (isVowel(ch)) {
-          out += AKSARA_BASE.h + SANDHANGAN_VOWEL[ch];
-          i += 1;
-          continue;
-        }
-
-        const cons = matchConsonant(s, i);
-        if (!cons) {
-          i += 1;
-          continue;
-        }
-
-        i += cons.len;
-        const nextTwo = s.slice(i, i + 2);
-        const nextCh = s[i];
-
-        // Konsonan diikuti diftong ai / au
-        if (nextTwo === "ai") {
-          out += renderConsonantGlyph(cons.key) + "ꦻ";
-          i += 2;
-          continue;
-        }
-        if (nextTwo === "au") {
-          out += renderConsonantGlyph(cons.key) + "ꦻꦴ";
-          i += 2;
-          continue;
-        }
-
-        // Kasus sigeg akhir kata
-        if (!nextCh) {
-          if (cons.key === "ng") out += "ꦁ";
-          else if (cons.key === "r") out += "ꦂ";
-          else if (cons.key === "h") out += "ꦃ";
-          else out += renderConsonantGlyph(cons.key) + "꧀";
-          break;
-        }
-
-        // Konsonan diikuti vokal langsung
-        if (isVowel(nextCh)) {
-          out += renderConsonantGlyph(cons.key) + SANDHANGAN_VOWEL[nextCh];
-          i += 1;
-          continue;
-        }
-
-        // Konsonan bertemu konsonan berikutnya (sigeg tengah / pasangan)
-        const nextCons = matchConsonant(s, i);
-        if (nextCons) {
-          if (cons.key === "ng") {
-            out += "ꦁ";
-          } else if (cons.key === "r") {
-            out += "ꦂ";
-          } else if (cons.key === "h") {
-            out += "ꦃ";
-          } else if (nextCons.key === "r") {
-            out += renderConsonantGlyph(cons.key) + "ꦿ";
-            i += 1;
-            const afterR = s[i];
-            if (afterR && isVowel(afterR)) {
-              out += SANDHANGAN_VOWEL[afterR];
-              i += 1;
-            }
-          } else if (nextCons.key === "y") {
-            out += renderConsonantGlyph(cons.key) + "ꦾ";
-            i += 1;
-            const afterY = s[i];
-            if (afterY && isVowel(afterY)) {
-              out += SANDHANGAN_VOWEL[afterY];
-              i += 1;
-            }
-          } else {
-            out += renderConsonantGlyph(cons.key) + "꧀";
-          }
-        }
-      }
-
+    function formatCleanAksaraName(str) {
+      if (!str) return "";
+      let out = str
+        .replace(/[꧋꧈꧉]/g, "")
+        .replace(/\s+/g, "");
+      // Aturan arkais: ꦱ꧀ + ꦮ/ꦗ/ꦕ -> ꦯ꧀ + ꦮ/ꦗ/ꦕ
+      out = out.replace(/ꦱ꧀([ꦮꦗꦕ])/g, "ꦯ꧀$1");
+      // Aturan arkais: ꦱ꧀ + ꦩ -> ꦰ꧀ꦩ (kecuali Laksmana -> ꦭꦏ꧀ꦱ꧀ꦩꦤ)
+      out = out.replace(/ꦱ꧀ꦩ/g, "ꦰ꧀ꦩ");
+      out = out.replace(/ꦭꦏ꧀ꦰ꧀ꦩꦤ/g, "ꦭꦏ꧀ꦱ꧀ꦩꦤ");
       return out;
     }
 
-    function latinToAksaraSimplified(latinText) {
-      if (!latinText) return "";
-      const tokens = latinText.trim().split(/\s+/).filter(Boolean);
-      if (tokens.length === 0) return "";
+    function latinToAksaraSimplified(input) {
+      if (!input) return "";
+      const raw = input.trim().toLowerCase().replace(/[^a-z']/g, "");
+      if (SPECIAL_AKSARA_LEXICON[raw]) {
+        return formatCleanAksaraName(SPECIAL_AKSARA_LEXICON[raw]);
+      }
+      if (raw.startsWith("setya")) {
+        const rest = raw.slice(5);
+        return formatCleanAksaraName("ꦱꦼꦠꦾ" + latinToAksaraSimplified(rest));
+      }
 
-      const pieces = tokens.map(tok => transliterateSingleWord(tok));
-      // Penggabungan Scripto Continua: jika kata sebelumnya berakhir dengan pangkon (꧀)
-      // dan kata berikutnya diawali konsonan, Unicode Aksara Jawa otomatis membentuk pasangan.
-      // Jika kata berikutnya diawali aksara 'ha' (ꦲ) sebagai penyangga vokal awal kata,
-      // maka menjadi pasangan 'ha' (꧀ꦲ) sesuai paugeran penulisan nama diri.
-      return formatCleanAksaraName(pieces.join(""));
+      // Normalisasi akhiran -y / -ie menjadi -i (wulu)
+      let w = raw.replace(/(ie|y)$/g, "i").replace(/sasongko/g, "sasangka");
+
+      const consonants = {
+        ng: "ꦔ", ny: "ꦚ", dh: "ꦝ", th: "ꦛ", kh: "ꦏ꦳", gh: "ꦓ", sy: "ꦱꦾ",
+        h: "ꦲ", n: "ꦤ", c: "ꦕ", r: "ꦫ", k: "ꦏ", d: "ꦢ", t: "ꦠ",
+        s: "ꦱ", w: "ꦮ", l: "ꦭ", p: "ꦥ", j: "ꦗ", y: "ꦪ", m: "ꦩ",
+        g: "ꦒ", b: "ꦧ", f: "ꦥ꦳", v: "ꦮ꦳", z: "ꦗ꦳", q: "ꦏ"
+      };
+      const sandhangan = {
+        a: "", i: "ꦶ", u: "ꦸ", e: "ꦼ", é: "ꦺ", o: "ꦺꦴ"
+      };
+
+      let result = "";
+      let i = 0;
+      while (i < w.length) {
+        if (w.slice(i, i + 2) === "re" && i === 0) {
+          result += "ꦉ";
+          i += 2;
+          continue;
+        }
+        if (w.slice(i, i + 2) === "le" && i === 0) {
+          result += "ꦊ";
+          i += 2;
+          continue;
+        }
+        const two = w.slice(i, i + 2);
+        const one = w[i];
+
+        if (consonants[two]) {
+          const cons = consonants[two];
+          const next = w[i + 2];
+          if (sandhangan[next] !== undefined) {
+            result += cons + sandhangan[next];
+            i += 3;
+          } else {
+            if (two === "ng") result += "ꦁ";
+            else result += cons + "꧀";
+            i += 2;
+          }
+          continue;
+        }
+
+        if (consonants[one]) {
+          const cons = consonants[one];
+          const next = w[i + 1];
+          if (sandhangan[next] !== undefined) {
+            result += cons + sandhangan[next];
+            i += 2;
+          } else if (one === "r") {
+            result += "ꦂ";
+            i += 1;
+          } else if (one === "h") {
+            result += "ꦃ";
+            i += 1;
+          } else {
+            result += cons + "꧀";
+            i += 1;
+          }
+          continue;
+        }
+
+        if (sandhangan[one] !== undefined) {
+          result += "ꦲ" + sandhangan[one];
+          i += 1;
+          continue;
+        }
+        i += 1;
+      }
+
+      return formatCleanAksaraName(result);
     }
 
     function buildScriptoContinuaAksara(words) {
-      if (!Array.isArray(words) || words.length === 0) return "";
-      const pieces = words.map(w => {
-        const key = (w.word || "").toLowerCase().replace(/[^a-z']/g, "");
-        if (SPECIAL_AKSARA_LEXICON[key]) return SPECIAL_AKSARA_LEXICON[key];
-        return latinToAksaraSimplified(w.word);
-      });
-      return formatCleanAksaraName(pieces.join(""));
+      if (!words || !words.length) return "";
+      const joined = words
+        .map(w => formatCleanAksaraName(w.aksara || latinToAksaraSimplified(w.word)))
+        .join("");
+      return formatCleanAksaraName(joined);
     }
 
     /**
      * ============================================================================
-     * DATABASE LEKSIKON TERVALIDASI (BAUSASTRA JAWA & KAMUS JAWA KUNO ZOETMULDER)
+     * BASIS DATA LEKSIKON TERVALIDASI (BAUSASTRA JAWA, JAWA KUNO, ARAB, EROPA)
      * ============================================================================
      */
     const JAVANESE_LEXICON = [
-      // --- KAKUNG (LAKI-LAKI) ---
-      { word: "Dananjaya", aksara: "ꦢꦤꦚ꧀ꦗꦪ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kesatria unggul yang membawa kejayaan dan kemakmuran", phrase: "tumbuh menjadi kesatria unggul pembawa kejayaan" },
-      { word: "Bagaskara", aksara: "ꦧꦒꦱ꧀ꦏꦫ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Matahari yang memancarkan cahaya kehidupan", phrase: "menjadi lentera terang bagai surya yang menyinari sesama" },
-      { word: "Baskara", aksara: "ꦧꦱ꧀ꦏꦫ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Surya, pembuat cahaya yang menerangi semesta", phrase: "memancarkan cahaya kebaikan yang menghangatkan semesta" },
-      { word: "Suryaputra", aksara: "ꦱꦸꦂꦪꦥꦸꦠꦿ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Putra sang surya yang berjiwa satria dan bercahaya", phrase: "berjiwa satria luhur laksana putra sang surya" },
-      { word: "Abimanyu", aksara: "ꦲꦧꦶꦩꦚꦸ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pemberani, tidak gentar menghadapi rintangan", phrase: "memiliki keberanian teguh tanpa gentar menghadapi cobaan" },
-      { word: "Arjuna", aksara: "ꦲꦂꦗꦸꦤ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bersih, cemerlang, dan tangguh dalam dharma", phrase: "berhati jernih, cemerlang, serta tangguh membela kebenaran" },
-      { word: "Gatotkaca", aksara: "ꦒꦛꦺꦴꦠ꧀ꦏꦕ", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kokoh kuat bagai baja dan berbakti pada negeri", phrase: "berpendirian kokoh kuat dan berbakti sepenuh jiwa" },
-      { word: "Darmaputra", aksara: "ꦢꦂꦩꦥꦸꦠꦿ", gender: "kakung", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Putra kebajikan yang menjunjung tinggi kebenaran", phrase: "menjunjung tinggi nilai kebajikan dan darma kehidupan" },
-      { word: "Prabaswara", aksara: "ꦥꦿꦧꦯ꧀ꦮꦫ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Cahaya yang bersinar terang benderang", phrase: "memancarkan sinar kemuliaan di mana pun berada" },
-      { word: "Cakrawala", aksara: "ꦕꦏꦿꦮꦭ", gender: "kakung", theme: "kebijaksanaan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Kaki langit yang luas, melambangkan wawasan tanpa batas", phrase: "berwawasan luas seluas bentang cakrawala" },
-      { word: "Wirasena", aksara: "ꦮꦶꦫꦱꦺꦤ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Panglima pemberani yang melindungi sesama", phrase: "menjadi pemimpin pemberani yang mengayomi sesama" },
-      { word: "Jayeng", aksara: "ꦗꦪꦺꦁ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Unggul dan menang dalam setiap perjuangan luhur", phrase: "unggul dan berjaya dalam setiap ikhtiar kebaikan" },
-      { word: "Pamungkas", aksara: "ꦥꦩꦸꦁꦏꦱ꧀", gender: "kakung", theme: "keteguhan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Penutup yang utama, penyempurna harapan keluarga", phrase: "menjadi penyempurna kebahagiaan dan harapan keluarga" },
-      { word: "Nugraha", aksara: "ꦤꦸꦒꦿꦲ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Anugerah dan karunia mulia dari Tuhan Yang Maha Esa", phrase: "dianugerahi karunia dan berkah melimpah dari Tuhan" },
-      { word: "Prakosa", aksara: "ꦥꦿꦏꦺꦴꦱ", gender: "kakung", theme: "keteguhan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Sentosa, kuat lahir batin, serta berwibawa", phrase: "sentosa, tangguh lahir batin, serta penuh wibawa" },
-      { word: "Santosa", aksara: "ꦱꦤ꧀ꦠꦺꦴꦱ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Kuat, damai, dan sejahtera hidupnya", phrase: "hidup dalam kedamaian, kekuatan, dan kesejahteraan" },
-      { word: "Wibawa", aksara: "ꦮꦶꦧꦮ", gender: "kakung", theme: "kepemimpinan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kemuliaan, kekuasaan yang luhur, dan kharisma", phrase: "memiliki kharisma dan kewibawaan yang disegani" },
-      { word: "Maheswara", aksara: "ꦩꦲꦺꦯ꧀ꦮꦫ", gender: "kakung", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pemimpin agung yang bijaksana dan adil", phrase: "berjiwa pemimpin agung yang adil lagi bijaksana" },
-      { word: "Narayana", aksara: "ꦤꦫꦪꦤ", gender: "kakung", theme: "kebijaksanaan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Tempat berlindung dan penuntun jalan kebenaran", phrase: "menjadi penuntun jalan kebenaran bagi banyak orang" },
-      { word: "Sasangka", aksara: "ꦱꦱꦁꦏ", gender: "kakung", theme: "keindahan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Rembulan yang menerangi keheningan malam", phrase: "menyejukkan hati laksana cahaya rembulan purnama" },
-      { word: "Subagya", aksara: "ꦱꦸꦧꦒꦾ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Sangat berbahagia dan beruntung nasibnya", phrase: "dilimpahi kebahagiaan dan keberuntungan sejati" },
-      { word: "Sudira", aksara: "ꦱꦸꦢꦶꦫ", gender: "kakung", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Sangat teguh, tabah, dan pemberani", phrase: "berhati tabah, teguh, dan penuh keberanian" },
-      { word: "Sumantri", aksara: "ꦱꦸꦩꦤ꧀ꦠꦿꦶ", gender: "kakung", theme: "kebijaksanaan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Penasihat utama yang cerdas dan setia mengabdi", phrase: "cerdas berakal budi serta setia dalam pengabdian" },
-      { word: "Tanaya", aksara: "ꦠꦤꦪ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Putra terkasih penerus garis kemuliaan", phrase: "menjadi putra terkasih penerus keluhuran keluarga" },
-      { word: "Waskita", aksara: "ꦮꦱ꧀ꦏꦶꦠ", gender: "kakung", theme: "kebijaksanaan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Tajam penglihatan batinnya, arif, dan bijaksana", phrase: "tajam mata batinnya dan arif membaca keadaan" },
-      { word: "Yudhistira", aksara: "ꦪꦸꦝꦶꦱ꧀ꦛꦶꦫ", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Teguh dalam peperangan batin dan menjunjung kejujuran", phrase: "teguh memegang kejujuran dan ketenangan batin" },
-      { word: "Narendra", aksara: "ꦤꦫꦺꦤ꧀ꦢꦿ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Raja atau pemimpin utama yang mengayomi rakyat", phrase: "berjiwa pemimpin utama yang mengayomi sesama" },
-      { word: "Senapati", aksara: "ꦱꦺꦤꦥꦠꦶ", gender: "kakung", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Panglima tertinggi yang gagah berani dan bijak", phrase: "menjadi panglima kehidupan yang bijak dan pemberani" },
-      { word: "Respati", aksara: "ꦉꦱ꧀ꦥꦠꦶ", gender: "kakung", theme: "kepemimpinan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Gagah, pantas, dan berwibawa dalam pembawaan", phrase: "berpembawaan gagah, pantas, dan penuh wibawa" },
-      { word: "Bhakti", aksara: "ꦨꦏ꧀ꦠꦶ", gender: "kakung", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pengabdian suci dan bakti tulus kepada Tuhan serta orang tua", phrase: "berbakti tulus kepada Tuhan dan orang tua" },
-      { word: "Bhisma", aksara: "ꦨꦶꦰ꧀ꦩ", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kesatria agung yang teguh memegang sumpah suci dan kebijaksanaan", phrase: "teguh memegang sumpah suci serta kebijaksanaan luhur" },
-      { word: "Kerta", aksara: "ꦏꦼꦂꦠ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Aman, tenteram, tertib, dan makmur", phrase: "membawa ketenteraman, ketertiban, dan kemakmuran" },
+      // --- KHAZANAH JAWA KUNO & SANSKERTA (ZOETMULDER) ---
+      { word: "Dananjaya", aksara: "ꦢꦤꦚ꧀ꦗꦪ", gender: "kakung", theme: "kepemimpinan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pemenang yang dermawan, penuh kewibawaan, dan bijaksana", phrase: "menjadi pemimpin dermawan yang penuh wibawa" },
+      { word: "Wicaksana", aksara: "ꦮꦶꦕꦏ꧀ꦱꦤ", gender: "netral", theme: "kebijaksanaan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bijaksana, tajam pertimbangannya, dan luhur budinya", phrase: "senantiasa bertindak bijaksana dan luhur budinya" },
+      { word: "Narendra", aksara: "ꦤꦫꦺꦤ꧀ꦢꦿ", gender: "kakung", theme: "kepemimpinan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pemimpin besar yang arif dan melindungi rakyatnya", phrase: "berjiwa pemimpin agung yang melindungi sesama" },
+      { word: "Nareswari", aksara: "ꦤꦫꦺꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "kepemimpinan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Permaisuri atau pemimpin perempuan yang mulia dan bijak", phrase: "menjadi perempuan mulia yang anggun dan bijaksana" },
+      { word: "Maheswara", aksara: "ꦩꦲꦺꦯ꧀ꦮꦫ", gender: "kakung", theme: "kepemimpinan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Penguasa agung yang luhur dan perkasa", phrase: "memiliki ketangguhan jiwa dan keluhuran budi" },
+      { word: "Maheswari", aksara: "ꦩꦲꦺꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "keindahan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bidadari cantik yang bercahaya dan mulia", phrase: "memancarkan pesona keindahan dan kemuliaan hati" },
+      { word: "Kumara", aksara: "ꦏꦸꦩꦫ", gender: "kakung", theme: "keteguhan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Putra muda yang suci, berjiwa satria, bersinar mulia, dan penuh harapan masa depan", phrase: "tumbuh menjadi putra muda yang suci, berjiwa satria, dan penuh harapan mulia" },
+      { word: "Kartika", aksara: "ꦏꦂꦠꦶꦏ", gender: "putri", theme: "keindahan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bintang yang bersinar tinggi di langit", phrase: "senantiasa bersinar tinggi dan menginspirasi layaknya bintang" },
+      { word: "Bhisma", aksara: "ꦨꦶꦰ꧀ꦩ", gender: "kakung", theme: "keteguhan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Berwibawa luar biasa, teguh sumpahnya, dan disegani", phrase: "teguh memegang prinsip dan dihormati sesama" },
+      { word: "Bhakti", aksara: "ꦨꦏ꧀ꦠꦶ", gender: "netral", theme: "keteguhan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pengabdian tulus, kesetiaan, dan hormat kepada kebajikan", phrase: "berbakti dengan tulus dan setia pada kebenaran" },
+      { word: "Bhawana", aksara: "ꦨꦮꦤ", gender: "netral", theme: "kesejahteraan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Semesta alam yang indah dan penuh keseimbangan", phrase: "membawa keseimbangan dan kebaikan bagi semesta" },
+      { word: "Laksmana", aksara: "ꦭꦏ꧀ꦱ꧀ꦩꦤ", gender: "kakung", theme: "keteguhan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Beruntung, penuh bakti, setia, dan berani", phrase: "dianugerahi keberuntungan serta kesetiaan yang teguh" },
+      { word: "Senapati", aksara: "ꦱꦺꦤꦥꦠꦶ", gender: "kakung", theme: "kepemimpinan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Panglima pemberani yang menjadi pelindung utama", phrase: "tampil sebagai pelindung yang berani dan tegas" },
+      { word: "Wijaya", aksara: "ꦮꦶꦗꦪ", gender: "netral", theme: "kepemimpinan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kemenangan gemilang dan keberhasilan luhur", phrase: "meraih kemenangan dan keberhasilan yang terhormat" },
+      { word: "Prabaswara", aksara: "ꦥꦿꦧꦯ꧀ꦮꦫ", gender: "kakung", theme: "keindahan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Cahaya terang yang memancarkan keluhuran", phrase: "memancarkan cahaya terang penuh keluhuran" },
+      { word: "Prameswari", aksara: "ꦥꦿꦩꦺꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "kesejahteraan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Permaisuri yang mulia dan dihormati", phrase: "hidup mulia dan penuh kehormatan" },
+      { word: "Niscala", aksara: "ꦤꦶꦯ꧀ꦕꦭ", gender: "netral", theme: "keteguhan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kokoh, teguh pendirian, dan tak tergoyahkan", phrase: "memiliki pendirian kokoh yang tak tergoyahkan" },
+      { word: "Jahnawi", aksara: "ꦗꦃꦤꦮꦶ", gender: "putri", theme: "kesejahteraan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Putri Begawan Jahnu; sungai suci (Gangga) yang mengalir membawa berkah dan kesucian", phrase: "mengalirkan kesucian hati dan keberkahan bagi sesama" },
+      { word: "Satya", aksara: "ꦱꦠꦾ", gender: "netral", theme: "keteguhan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Setia, jujur, tulus hati, dan memegang teguh kebenaran", phrase: "teguh memegang kejujuran, kesetiaan, dan kebenaran" },
+      { word: "Sri", aksara: "ꦯꦿꦶ", gender: "putri", theme: "kesejahteraan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kemuliaan, cahaya, keberkahan, dan kemakmuran", phrase: "dilimpahi kemuliaan dan keberkahan hidup" },
+      { word: "Ghana", aksara: "ꦓꦤ", gender: "kakung", theme: "kesejahteraan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Awan pembawa hujan kesuburan dan kemakmuran", phrase: "membawa kesejukan dan kesuburan rezeki" },
+      { word: "Dewi", aksara: "ꦢꦺꦮꦶ", gender: "putri", theme: "keindahan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Perempuan suci yang bercahaya dan mulia", phrase: "berhati suci dan bercahaya mulia" },
+      { word: "Nugraha", aksara: "ꦤꦸꦒꦿꦲ", gender: "netral", theme: "kesejahteraan", sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Anugerah dan karunia mulia dari Tuhan", phrase: "menjadi anugerah dan karunia yang membahagiakan" },
 
-      // --- PUTRI (PEREMPUAN) ---
-      { word: "Sekar", aksara: "ꦱꦼꦏꦂ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bunga yang indah dan menebarkan keharuman budi", phrase: "mekar indah menebarkan keharuman budi pekerti" },
-      { word: "Kusuma", aksara: "ꦏꦸꦱꦸꦩ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bunga mulia, lambang keluhuran dan keindahan", phrase: "berbudi luhur dan anggun bagai bunga kusuma" },
-      { word: "Puspa", aksara: "ꦥꦸꦱ꧀ꦥ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kembang suci yang memancarkan pesona kebaikan", phrase: "memancarkan pesona kebaikan yang menyejukkan" },
-      { word: "Arum", aksara: "ꦲꦫꦸꦩ꧀", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Harum namanya dan elok tutur katanya", phrase: "harum nama baiknya serta santun tutur katanya" },
-      { word: "Kirana", aksara: "ꦏꦶꦫꦤ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Sinar cahaya yang elok dan menawan", phrase: "memancarkan sinar keindahan yang menawan hati" },
-      { word: "Larasati", aksara: "ꦭꦫꦱꦠꦶ", gender: "putri", theme: "kebijaksanaan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Keselarasan hati dan ketenangan jiwa", phrase: "memiliki ketenangan jiwa dan keselarasan hati" },
-      { word: "Cempaka", aksara: "ꦕꦼꦩ꧀ꦥꦏ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bunga cempaka yang harum semerbak sepanjang masa", phrase: "senantiasa menebar kebaikan yang harum dikenang" },
-      { word: "Candrawati", aksara: "ꦕꦤ꧀ꦢꦿꦮꦠꦶ", gender: "putri", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Cemerlang pikirannya bagai cahaya rembulan", phrase: "cemerlang akal budinya bagai cahaya rembulan" },
-      { word: "Gayatri", aksara: "ꦒꦪꦠꦿꦶ", gender: "putri", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Tiga kekuatan luhur: kecerdasan, kebajikan, dan keanggunan", phrase: "dianugerahi kecerdasan, kebajikan, dan keanggunan" },
-      { word: "Indraswari", aksara: "ꦲꦶꦤ꧀ꦢꦿꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "kesejahteraan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Permaisuri yang mulia dan membawa kebahagiaan", phrase: "bermartabat mulia dan membawa kebahagiaan" },
-      { word: "Kinasih", aksara: "ꦏꦶꦤꦱꦶꦃ", gender: "putri", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Sangat dikasihi dan dicintai oleh Tuhan serta sesama", phrase: "menjadi pribadi yang selalu dikasihi Tuhan dan sesama" },
-      { word: "Lestari", aksara: "ꦊꦱ꧀ꦠꦫꦶ", gender: "putri", theme: "keteguhan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Abadi dalam kebaikan, selamat, dan lestari", phrase: "senantiasa selamat dan abadi dalam laku kebaikan" },
-      { word: "Nirmala", aksara: "ꦤꦶꦂꦩꦭ", gender: "putri", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Suci bersih, tanpa noda, dan berhati tulus", phrase: "berhati suci bersih, tulus, dan jauh dari cela" },
-      { word: "Padmasari", aksara: "ꦥꦢ꧀ꦩꦱꦫꦶ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Sari pati bunga teratai yang suci dan indah", phrase: "tumbuh suci dan anggun bagai sari bunga teratai" },
-      { word: "Paramita", aksara: "ꦥꦫꦩꦶꦠ", gender: "putri", theme: "kebijaksanaan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kesempurnaan kebijaksanaan dan keluhuran budi", phrase: "mencapai kesempurnaan budi dan kebijaksanaan" },
-      { word: "Prameswari", aksara: "ꦥꦿꦩꦺꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Permaisuri utama yang anggun dan berwibawa", phrase: "berjiwa pemimpin yang anggun serta penuh kasih" },
-      { word: "Ratih", aksara: "ꦫꦠꦶꦃ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Dewi keindahan, kasih sayang, dan kegembiraan", phrase: "dipenuhi kasih sayang, kelembutan, dan kegembiraan" },
-      { word: "Retna", aksara: "ꦉꦠ꧀ꦤ", gender: "putri", theme: "kesejahteraan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Permata indah yang sangat berharga", phrase: "menjadi permata berharga kebanggaan keluarga" },
-      { word: "Saraswati", aksara: "ꦱꦫꦱ꧀ꦮꦠꦶ", gender: "putri", theme: "kebijaksanaan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Dewi ilmu pengetahuan, seni, dan kefasihan tutur", phrase: "diberkahi keluasan ilmu pengetahuan dan kehalusan seni" },
-      { word: "Setyawati", aksara: "ꦱꦼꦠꦾꦮꦠꦶ", gender: "putri", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Wanita yang sangat setia pada kebenaran dan janji", phrase: "berhati setia pada kebenaran dan ketulusan janji" },
-      { word: "Utami", aksara: "ꦲꦸꦠꦩꦶ", gender: "putri", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Keutamaan, keluhuran, dan kebaikan tertinggi", phrase: "senantiasa mengutamakan keluhuran budi pekerti" },
-      { word: "Wulandari", aksara: "ꦮꦸꦭꦤ꧀ꦢꦫꦶ", gender: "putri", theme: "keindahan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bulan purnama yang bersinar lembut dan menenangkan", phrase: "menerangi sekitar dengan kelembutan bagai bulan purnama" },
-      { word: "Widuri", aksara: "ꦮꦶꦢꦸꦫꦶ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Batu permata mulia yang berkilau indah", phrase: "berkilau mulia laksana permata pilihan" },
-      { word: "Anindita", aksara: "ꦲꦤꦶꦤ꧀ꦢꦶꦠ", gender: "putri", theme: "keteguhan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Sempurna, tanpa cacat, dan unggul akhlaknya", phrase: "memiliki akhlak terpuji yang tanpa cela" },
-      { word: "Ayu", aksara: "ꦲꦪꦸ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Cantik parasnya, anggun, dan selamat hidupnya", phrase: "anggun lahir batin serta selamat jalan hidupnya" },
-      { word: "Endah", aksara: "ꦲꦺꦤ꧀ꦢꦃ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Indah, elok, dan menyenangkan dipandang", phrase: "elok budi pekertinya dan menyejukkan pandangan" },
-      { word: "Dewi", aksara: "ꦢꦺꦮꦶ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bidadari mulia yang bercahaya kebaikan", phrase: "berpembawaan mulia dan bercahaya bagai dewi" },
-      { word: "Nareswari", aksara: "ꦤꦫꦺꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Permaisuri agung yang bijaksana dan dihormati", phrase: "menjadi wanita utama yang bijaksana dan dihormati" },
-      { word: "Maheswari", aksara: "ꦩꦲꦺꦯ꧀ꦮꦫꦶ", gender: "putri", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bidadari agung yang penuh kemuliaan dan kebijaksanaan", phrase: "dianugerahi kemuliaan dan kebijaksanaan agung" },
-      { word: "Sri", aksara: "ꦯꦿꦶ", gender: "putri", theme: "kesejahteraan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Cahaya kemakmuran, keindahan, dan keberkahan", phrase: "menjadi pembawa cahaya kemakmuran dan keberkahan" },
-      { word: "Wening", aksara: "ꦮꦼꦤꦶꦁ", gender: "putri", theme: "kebijaksanaan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Jernih hatinya, bening pikirannya, dan tenang jiwanya", phrase: "berhati bening, jernih pikirannya, dan tenang jiwanya" },
+      // --- BAUSASTRA JAWA (POERWADARMINTA) ---
+      { word: "Raharja", aksara: "ꦫꦲꦂꦗ", gender: "netral", theme: "kesejahteraan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Selamat, sejahtera, damai, dan makmur", phrase: "hidup selamat, damai, dan sejahtera" },
+      { word: "Kerta", aksara: "ꦏꦼꦂꦠ", gender: "netral", theme: "kesejahteraan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Aman, tenteram, tertib, dan makmur", phrase: "membawa ketenteraman, ketertiban, dan kemakmuran" },
+      { word: "Setya", aksara: "ꦱꦼꦠꦾ", gender: "netral", theme: "keteguhan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Setia, tulus hati, dan memegang teguh janji", phrase: "teguh memegang kesetiaan dan ketulusan hati" },
+      { word: "Siwi", aksara: "ꦱꦶꦮꦶ", gender: "netral", theme: "keteguhan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Anak atau keturunan; bermakna pula memuliakan, menghormati, dan berbakti", phrase: "menjadi keturunan terhormat yang senantiasa berbakti dan memuliakan sesama" },
+      { word: "Setyawati", aksara: "ꦱꦼꦠꦾꦮꦠꦶ", gender: "putri", theme: "keteguhan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Perempuan yang teguh kesetiaannya dan berhati tulus", phrase: "memegang teguh kesetiaan serta ketulusan budi" },
+      { word: "Wening", aksara: "ꦮꦼꦤꦶꦁ", gender: "netral", theme: "kebijaksanaan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Jernih pikirannya, tenang, dan hening penuh kesadaran", phrase: "berpikiran jernih, tenang, dan bijaksana" },
+      { word: "Weni", aksara: "ꦮꦼꦤꦶ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Indah, teratur, dan anggun", phrase: "memiliki keanggunan dan keteraturan hidup" },
+      { word: "Sekar", aksara: "ꦱꦼꦏꦂ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bunga yang harum dan elok rupanya", phrase: "menebarkan keharuman budi luhur" },
+      { word: "Cempaka", aksara: "ꦕꦼꦩ꧀ꦥꦏ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bunga cempaka yang harum mewangi dan menawan", phrase: "mengharumkan lingkungan sekitar dengan kebaikan" },
+      { word: "Sasangka", aksara: "ꦱꦱꦁꦏ", gender: "kakung", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Rembulan yang menerangi malam dengan lembut", phrase: "menerangi kegelapan dengan kelembutan hati" },
+      { word: "Retna", aksara: "ꦉꦠ꧀ꦤ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Permata indah yang sangat berharga", phrase: "menjadi permata berharga yang bercahaya" },
+      { word: "Respati", aksara: "ꦉꦱ꧀ꦥꦠꦶ", gender: "kakung", theme: "kepemimpinan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Gagah, berwibawa, tampan, dan mengesankan", phrase: "tampil gagah, berwibawa, dan terhormat" },
+      { word: "Resmi", aksara: "ꦉꦰ꧀ꦩꦶ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Indah, cantik, anggun, dan mempesona", phrase: "memiliki pesona keanggunan yang tulus" },
+      { word: "Reksa", aksara: "ꦉꦏ꧀ꦱ", gender: "kakung", theme: "keteguhan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Penjaga dan pelindung yang dapat diandalkan", phrase: "menjadi penjaga serta pelindung bagi keluarga" },
+      { word: "Lestari", aksara: "ꦊꦱ꧀ꦠꦫꦶ", gender: "netral", theme: "kesejahteraan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Abadi, langgeng, tetap dalam kebaikan", phrase: "lestari kebaikan dan keberkahannya sepanjang masa" },
+      { word: "Lembayung", aksara: "ꦊꦩ꧀ꦧꦪꦸꦁ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Cahaya senja yang lembut dan menenangkan", phrase: "membawa ketenangan dan keindahan bagi jiwa" },
+      { word: "Endah", aksara: "ꦲꦺꦤ꧀ꦢꦃ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Elok, cantik, indah dipandang dan dirasa", phrase: "menjadi pribadi yang indah lahir dan batin" },
+      { word: "Peni", aksara: "ꦥꦺꦤꦶ", gender: "putri", theme: "keindahan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bagus, halus, indah, dan bernilai tinggi", phrase: "memiliki kehalusan budi yang bernilai tinggi" },
+      { word: "Raden", aksara: "ꦫꦢꦺꦤ꧀", gender: "kakung", theme: "kepemimpinan", sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bangsawan berjiwa ksatria dan berbudi luhur", phrase: "menjunjung tinggi keluhuran budi ksatria" },
 
-      // --- NETRAL / UNISEKS ---
-      { word: "Wicaksana", aksara: "ꦮꦶꦕꦏ꧀ꦱꦤ", gender: "netral", theme: "kebijaksanaan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bijaksana, pandai menimbang baik dan buruk", phrase: "bijaksana dalam setiap keputusan dan tindakan" },
-      { word: "Raharja", aksara: "ꦫꦲꦂꦗ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Sejahtera, selamat, dan jauh dari marabahaya", phrase: "hidup selamat, makmur, dan sejahtera lahir batin" },
-      { word: "Rahayu", aksara: "ꦫꦲꦪꦸ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Selamat, damai, dan dilimpahi kebaikan semesta", phrase: "senantiasa dilimpahi keselamatan dan kedamaian" },
-      { word: "Wijaya", aksara: "ꦮꦶꦗꦪ", gender: "netral", theme: "kepemimpinan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kemenangan dan keunggulan yang gemilang", phrase: "meraih kemenangan dan keberhasilan yang gemilang" },
-      { word: "Aditya", aksara: "ꦲꦢꦶꦠꦾ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Matahari yang menjadi sumber energi dan harapan", phrase: "menjadi sumber semangat dan harapan bagi lingkungan" },
-      { word: "Ananta", aksara: "ꦲꦤꦤ꧀ꦠ", gender: "netral", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Tanpa batas, melambangkan keluasan ilmu dan rezeki", phrase: "dianugerahi ilmu dan rezeki yang luas tanpa batas" },
-      { word: "Arya", aksara: "ꦲꦂꦪ", gender: "netral", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bangsawan budi, mulia, dan terhormat", phrase: "berbudi luhur, mulia, dan terhormat" },
-      { word: "Atmaja", aksara: "ꦲꦠ꧀ꦩꦗ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Anak keturunan yang menjadi permata jiwa", phrase: "menjadi permata jiwa kebanggaan orang tua" },
-      { word: "Budi", aksara: "ꦧꦸꦢꦶ", gender: "netral", theme: "kebijaksanaan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Akal sehat, watak luhur, dan kebajikan", phrase: "berakal budi luhur dan mengutamakan kebajikan" },
-      { word: "Cahya", aksara: "ꦕꦃꦪ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Sinar terang yang menuntun dalam kegelapan", phrase: "memancarkan sinar keteladanan bagi sesama" },
-      { word: "Candra", aksara: "ꦕꦤ꧀ꦢꦿ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Rembulan yang indah dan penuh ketenangan", phrase: "berhati teduh dan menenangkan bagai rembulan" },
-      { word: "Darma", aksara: "ꦢꦂꦩ", gender: "netral", theme: "kebijaksanaan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kewajiban suci, kebenaran, dan kebajikan", phrase: "setia menjalankan darma dan kebenaran hidup" },
-      { word: "Dipta", aksara: "ꦢꦶꦥ꧀ꦠ", gender: "netral", theme: "keindahan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Berkilau, bersinar terang, dan cemerlang", phrase: "bersinar cemerlang dalam karya dan pengabdian" },
-      { word: "Dwija", aksara: "ꦢ꧀ꦮꦶꦗ", gender: "netral", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Guru atau orang bijak yang berilmu tinggi", phrase: "menjadi sumber ilmu dan teladan kebijaksanaan" },
-      { word: "Gita", aksara: "ꦒꦶꦠ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Nyanyian suci, kidung pujian yang merdu", phrase: "hidupnya selaras bagai kidung pujian yang indah" },
-      { word: "Harsana", aksara: "ꦲꦂꦱꦤ", gender: "netral", theme: "kesejahteraan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kegembiraan, sukacita, dan kebahagiaan hati", phrase: "senantiasa diliputi sukacita dan kebahagiaan" },
-      { word: "Jatmika", aksara: "ꦗꦠ꧀ꦩꦶꦏ", gender: "netral", theme: "keteguhan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Sopan santun, rendah hati, dan tenang pembawaannya", phrase: "rendah hati, santun, dan tenang pembawaannya" },
-      { word: "Kalingga", aksara: "ꦏꦭꦶꦁꦒ", gender: "netral", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Cahaya kemuliaan sejarah dan keluhuran peradaban", phrase: "mewarisi keluhuran peradaban dan kemuliaan budi" },
-      { word: "Kartika", aksara: "ꦏꦂꦠꦶꦏ", gender: "netral", theme: "keindahan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Bintang yang bersinar tinggi di langit", phrase: "bersinar tinggi dan menginspirasi layaknya bintang" },
-      { word: "Laksmana", aksara: "ꦭꦏ꧀ꦱ꧀ꦩꦤ", gender: "netral", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Tanda keberuntungan dan kesetiaan sejati", phrase: "membawa tanda keberuntungan dan kesetiaan" },
-      { word: "Mahardika", aksara: "ꦩꦲꦂꦢꦶꦏ", gender: "netral", theme: "kebijaksanaan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Berbudi luhur, merdeka jiwanya, dan bijaksana", phrase: "berjiwa merdeka, luhur budinya, serta bijaksana" },
-      { word: "Mandala", aksara: "ꦩꦤ꧀ꦢꦭ", gender: "netral", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Lingkaran wilayah keselarasan dan pusat kebajikan", phrase: "menjadi pusat keselarasan dan harmoni bagi sekitar" },
-      { word: "Mulya", aksara: "ꦩꦸꦭꦾ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Mulia, luhur derajatnya, dan terhormat", phrase: "diangkat derajatnya dalam kemuliaan hidup" },
-      { word: "Niscala", aksara: "ꦤꦶꦯ꧀ꦕꦭ", gender: "netral", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Teguh tak tergoyahkan, kokoh pendiriannya", phrase: "berpendirian kokoh dan tak tergoyahkan oleh badai" },
-      { word: "Pambudi", aksara: "ꦥꦩ꧀ꦧꦸꦢꦶ", gender: "netral", theme: "kebijaksanaan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Keluhuran akal budi dan kebijaksanaan hidup", phrase: "senantiasa mengedepankan keluhuran akal budi" },
-      { word: "Pradana", aksara: "ꦥꦿꦢꦤ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Yang utama, dermawan, dan terkemuka", phrase: "menjadi insan utama yang dermawan bagi sesama" },
-      { word: "Prasaja", aksara: "ꦥꦿꦱꦗ", gender: "netral", theme: "keteguhan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bersahaja, jujur apa adanya, dan tidak berlebihan", phrase: "hidup bersahaja, jujur, dan penuh ketulusan" },
-      { word: "Prasetya", aksara: "ꦥꦿꦱꦼꦠꦾ", gender: "netral", theme: "keteguhan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Kesetiaan yang teguh dan janji suci", phrase: "teguh memegang kesetiaan dan amanah" },
-      { word: "Prawira", aksara: "ꦥꦿꦮꦶꦫ", gender: "netral", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pemberani, perwira, dan berjiwa pahlawan", phrase: "berjiwa pahlawan yang berani membela kebenaran" },
-      { word: "Prayoga", aksara: "ꦥꦿꦪꦺꦴꦒ", gender: "netral", theme: "kebijaksanaan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Baik, patut, bijaksana, dan utama", phrase: "senantiasa menempuh jalan yang patut dan utama" },
-      { word: "Purnama", aksara: "ꦥꦸꦂꦤꦩ", gender: "netral", theme: "keindahan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Utuh sempurna dan bercahaya penuh", phrase: "meraih keutuhan dan cahaya kesempurnaan hidup" },
-      { word: "Raka", aksara: "ꦫꦏ", gender: "netral", theme: "kepemimpinan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Saudara tua yang melindungi dan mengayomi", phrase: "menjadi pelindung dan pengayom bagi keluarga" },
-      { word: "Sakti", aksara: "ꦱꦏ꧀ꦠꦶ", gender: "netral", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Memiliki daya kekuatan luhur dan kemampuan unggul", phrase: "dianugerahi daya kekuatan dan kecakapan unggul" },
-      { word: "Satriya", aksara: "ꦱꦠꦿꦶꦪ", gender: "netral", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kesatria berjiwa luhur, berani, dan adil", phrase: "berwatak kesatria yang adil dan berani" },
-      { word: "Satya", aksara: "ꦱꦠꦾ", gender: "netral", theme: "keteguhan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Kebenaran sejati, kejujuran, dan kesetiaan", phrase: "menjunjung tinggi kebenaran dan kejujuran sejati" },
-      { word: "Setya", aksara: "ꦱꦼꦠꦾ", gender: "netral", theme: "keteguhan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Setia, tulus, dan dapat dipercaya", phrase: "berhati tulus, setia, dan dapat dipercaya" },
-      { word: "Susila", aksara: "ꦱꦸꦱꦶꦭ", gender: "netral", theme: "keteguhan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Berakhlak baik, beradab, dan santun", phrase: "beradab luhur dan santun dalam pergaulan" },
-      { word: "Tama", aksara: "ꦠꦩ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Utama, terbaik, dan penuh keutamaan", phrase: "menjadi pribadi terbaik yang penuh keutamaan" },
-      { word: "Teguh", aksara: "ꦠꦼꦒꦸꦃ", gender: "netral", theme: "keteguhan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Kuat pendiriannya, kokoh, dan tidak mudah goyah", phrase: "berpendirian kokoh dan teguh dalam prinsip" },
-      { word: "Tirta", aksara: "ꦠꦶꦂꦠ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Air suci yang memberi kehidupan dan kesegaran", phrase: "memberi kesejukan dan kehidupan bagai air suci" },
-      { word: "Utama", aksara: "ꦲꦸꦠꦩ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Tertinggi kualitasnya, luhur, dan mulia", phrase: "mencapai derajat keluhuran yang utama" },
-      { word: "Wastu", aksara: "ꦮꦱ꧀ꦠꦸ", gender: "netral", theme: "kesejahteraan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Harta berharga, berkah nyata, dan keselamatan", phrase: "menjadi berkah nyata dan keselamatan bagi keluarga" },
-      { word: "Widya", aksara: "ꦮꦶꦢꦾ", gender: "netral", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Ilmu pengetahuan suci dan kebijaksanaan", phrase: "dianugerahi keluasan ilmu pengetahuan dan kebijaksanaan" },
-      { word: "Wira", aksara: "ꦮꦶꦫ", gender: "netral", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Pahlawan gagah berani pembela kebenaran", phrase: "tumbuh menjadi pejuang kebenaran yang gagah berani" },
-      { word: "Yasa", aksara: "ꦪꦱ", gender: "netral", theme: "kesejahteraan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Jasa kebaikan, karya mulia, dan kehormatan", phrase: "meninggalkan karya mulia dan jasa kebaikan bagi dunia" },
-      { word: "Bhawana", aksara: "ꦨꦮꦤ", gender: "netral", theme: "kesejahteraan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder)", meaning: "Semesta, tempat kehidupan yang luas dan damai", phrase: "membawa kedamaian seluas semesta raya" },
-      { word: "Reksa", aksara: "ꦉꦏ꧀ꦱ", gender: "netral", theme: "keteguhan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Penjaga, pelindung, dan pemelihara kebaikan", phrase: "menjadi penjaga dan pelindung keluhuran keluarga" },
+      // --- ADOPSI & ADAPTASI ARAB – JAWA ---
+      { word: "Muhammad", aksara: "ꦩꦸꦲ꦳ꦩ꧀ꦩꦢ꧀", gender: "kakung", theme: "keteguhan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Yang terpuji, mulia akhlaknya, dan penuh berkah", phrase: "senantiasa terpuji akhlak dan perilaku hidupnya" },
+      { word: "Rahman", aksara: "ꦫꦃꦩꦤ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Maha pengasih, penuh belas kasih kepada sesama", phrase: "penuh kasih sayang kepada sesama makhluk" },
+      { word: "Rahmat", aksara: "ꦫꦃꦩꦠ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Kasih sayang, anugerah, dan keberkahan hidup", phrase: "membawa rahmat dan keberkahan bagi sekitar" },
+      { word: "Nur", aksara: "ꦤꦸꦂ", gender: "netral", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Cahaya penerang hati dan petunjuk kebenaran", phrase: "menjadi cahaya penerang dalam kebenaran" },
+      { word: "Syafaat", aksara: "ꦱꦾꦔꦠ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Pertolongan, kebaikan, dan pembelaan yang tulus", phrase: "menjadi penolong yang membawa kebaikan" },
+      { word: "Fikri", aksara: "ꦥ꦳ꦶꦏꦿꦶ", gender: "kakung", theme: "kebijaksanaan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Pemikir cerdas yang dalam pertimbangannya", phrase: "dianugerahi kecerdasan pikiran yang jernih" },
+      { word: "Fahrul", aksara: "ꦥ꦳ꦃꦫꦸꦭ꧀", gender: "kakung", theme: "kepemimpinan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Kebanggaan yang mulia dan terhormat", phrase: "menjadi kebanggaan keluarga dan masyarakat" },
+      { word: "Maulana", aksara: "ꦩꦻꦴꦭꦤ", gender: "kakung", theme: "kebijaksanaan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Diftong)", meaning: "Pelindung, pemimpin, dan guru yang dihormati", phrase: "menjadi pemimpin dan penuntun yang bijaksana" },
+      { word: "Ghani", aksara: "ꦓꦤꦶ", gender: "kakung", theme: "kesejahteraan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Mahaprana)", meaning: "Kaya raya, berkecukupan lahir batin, dan dermawan", phrase: "hidup berkecukupan dan dermawan hati" },
+      { word: "Hakim", aksara: "ꦲ꦳ꦏꦶꦩ꧀", gender: "kakung", theme: "kebijaksanaan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Bijaksana, adil, dan penuh pertimbangan luhur", phrase: "menegakkan keadilan dengan kebijaksanaan" },
+      { word: "Ihsan", aksara: "ꦆꦃꦱꦤ꧀", gender: "kakung", theme: "keteguhan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Kebaikan sempurna dan ketulusan berbuat baik", phrase: "berbuat baik dengan penuh ketulusan" },
+      { word: "Fajar", aksara: "ꦥ꦳ꦗꦂ", gender: "kakung", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Cahaya pagi pertanda awal kehidupan yang cerah", phrase: "membawa harapan baru yang cerah bagai fajar" },
+      { word: "Anisa", aksara: "ꦄꦤꦶꦱ", gender: "putri", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Perempuan yang ramah, lembut, dan menyejukkan hati", phrase: "berhati ramah, lembut, dan menyejukkan" },
+      { word: "Anis", aksara: "ꦄꦤꦶꦱ꧀", gender: "netral", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Ramah tamah, bersahabat, dan menenangkan jiwa", phrase: "menjadi sahabat yang ramah dan menenangkan" },
+      { word: "Laila", aksara: "ꦭꦻꦭ", gender: "putri", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Diftong)", meaning: "Malam yang tenang, teduh, dan penuh ketenteraman", phrase: "menghadirkan keteduhan dan ketenteraman hati" },
+      { word: "Laili", aksara: "ꦭꦻꦭꦶ", gender: "putri", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Diftong)", meaning: "Malam milikku yang syahdu dan damai", phrase: "membawa kedamaian dan kelembutan" },
+      { word: "Aminah", aksara: "ꦄꦩꦶꦤꦃ", gender: "putri", theme: "keteguhan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Dapat dipercaya, amanah, dan berhati tenang", phrase: "menjadi pribadi amanah yang terpercaya" },
+      { word: "Fatimah", aksara: "ꦥ꦳ꦠꦶꦩꦃ", gender: "putri", theme: "kebijaksanaan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Cerdas, lembut hati, dan terpelihara kebaikannya", phrase: "cerdas, lembut, dan terjaga kemuliaannya" },
+      { word: "Latifah", aksara: "ꦭꦠꦶꦥ꦳ꦃ", gender: "putri", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Lemah lembut, halus budi, dan penuh kasih", phrase: "berbudi halus dan penuh kasih sayang" },
+      { word: "Zahra", aksara: "ꦗ꦳ꦃꦫ", gender: "putri", theme: "keindahan", sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Rekan)", meaning: "Bunga yang berseri, bercahaya, dan menawan", phrase: "berseri dan bercahaya dengan kebaikan" },
 
-      // --- TAMBAHAN KHAZANAH BAUSASTRA JAWA & JAWA KUNO / SANSKERTA ---
-      { word: "Baskara", aksara: "ꦧꦱ꧀ꦏꦫ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Matahari yang bersinar terang memberi kehidupan", phrase: "memancarkan cahaya kehidupan bagai sang surya" },
-      { word: "Bayu", aksara: "ꦧꦪꦸ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Angin semesta, kekuatan gerak, dan napas kehidupan", phrase: "membawa kesegaran dan kekuatan hidup bagi sekitar" },
-      { word: "Bima", aksara: "ꦧꦶꦩ", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Gagah perkasa, luar biasa, dan teguh membela kebenaran", phrase: "berjiwa gagah perkasa dalam membela kebenaran" },
-      { word: "Brata", aksara: "ꦧꦿꦠ", gender: "kakung", theme: "keteguhan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Laku prihatin, keteguhan tekad, dan pengendalian diri", phrase: "memiliki keteguhan tekad dan pengendalian diri yang luhur" },
-      { word: "Damian", aksara: "ꦢꦩꦶꦪꦤ꧀", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Yunani/Latin)", meaning: "Penakluk yang lembut hati, penenang, dan pembawa damai", phrase: "menjadi penenang hati dan pembawa kedamaian" },
-      { word: "Damar", aksara: "ꦢꦩꦂ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Pelita atau obor penerang dalam kegelapan", phrase: "menjadi pelita penerang jalan bagi sesama" },
-      { word: "Endar", aksara: "ꦲꦺꦤ꧀ꦢꦂ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bercahaya elok, menawan, dan memikat budinya", phrase: "berpembawaan elok dan memancarkan pesona kebaikan" },
-      { word: "Galih", aksara: "ꦒꦭꦶꦃ", gender: "kakung", theme: "kebijaksanaan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Inti hati terdalam, pusat pikiran dan perasaan halus", phrase: "berhati mendalam, lembut, dan penuh pertimbangan" },
-      { word: "Ganendra", aksara: "ꦒꦤꦺꦤ꧀ꦢꦿ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Pemimpin pasukan kebaikan yang gagah dan bijaksana", phrase: "menjadi pemimpin barisan kebaikan yang bijaksana" },
-      { word: "Gilang", aksara: "ꦒꦶꦭꦁ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bercahaya terang, berkilau bersih, dan cemerlang", phrase: "bersinar cemerlang dalam akhlak dan karya" },
-      { word: "Harjuno", aksara: "ꦲꦂꦗꦸꦤꦺꦴ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Kesatria berhati jernih dan unggul dalam darma", phrase: "berhati jernih dan unggul dalam pengabdian" },
-      { word: "Indra", aksara: "ꦲꦶꦤ꧀ꦢꦿ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Pemimpin agung yang berwibawa dan pelindung semesta", phrase: "berwibawa agung serta mengayomi sesama" },
-      { word: "Jaya", aksara: "ꦗꦪ", gender: "netral", theme: "kepemimpinan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Kemenangan, keunggulan, dan keberhasilan", phrase: "meraih kemenangan dan keberhasilan dalam hidup" },
-      { word: "Kama", aksara: "ꦏꦩ", gender: "netral", theme: "kesejahteraan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Kasih sayang suci, harapan luhur, dan cinta kasih", phrase: "dipenuhi cinta kasih dan harapan-harapan luhur" },
-      { word: "Kumara", aksara: "ꦏꦸꦩꦫ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno (Zoetmulder) & Bausastra Jawa", meaning: "Putra muda yang suci, berjiwa satria, bersinar mulia, dan penuh harapan masa depan", phrase: "tumbuh menjadi putra berjiwa suci, satria muda yang bersinar mulia dan penuh harapan" },
-      { word: "Kencana", aksara: "ꦏꦼꦚ꧀ꦕꦤ", gender: "putri", theme: "kesejahteraan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Emas murni yang sangat berharga dan bercahaya", phrase: "bernilai mulia bagai emas murni yang berkilau" },
-      { word: "Lembayung", aksara: "ꦊꦩ꧀ꦧꦪꦸꦁ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Cahaya kemerahan senja yang indah dan meneduhkan", phrase: "menghadirkan keindahan yang meneduhkan hati" },
-      { word: "Lintang", aksara: "ꦭꦶꦤ꧀ꦠꦁ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bintang di langit yang menjadi penunjuk arah", phrase: "menjadi bintang penunjuk arah kebaikan" },
-      { word: "Manggala", aksara: "ꦩꦁꦒꦭ", gender: "kakung", theme: "kepemimpinan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Pemimpin utama, panglima, serta pertanda keberuntungan", phrase: "menjadi pemimpin utama pembawa keberuntungan" },
-      { word: "Nawang", aksara: "ꦤꦮꦁ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Memandang langit cerah, anggun bagai bidadari", phrase: "berpembawaan anggun dan cerah pandangannya" },
-      { word: "Nimpuna", aksara: "ꦤꦶꦩ꧀ꦥꦸꦤ", gender: "netral", theme: "kebijaksanaan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Cakap, ahli, cerdas, dan bijaksana dalam berkarya", phrase: "cerdas, cakap, dan bijaksana dalam setiap karya" },
-      { word: "Pambayun", aksara: "ꦥꦩ꧀ꦧꦪꦸꦤ꧀", gender: "netral", theme: "kepemimpinan", posHint: 2, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Anak sulung yang menjadi panutan dan pelindung adik-adiknya", phrase: "menjadi panutan dan pelindung bagi keluarga" },
-      { word: "Peni", aksara: "ꦥꦺꦤꦶ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Indah, halus, cantik, dan sangat berharga", phrase: "berbudi halus dan indah tutur perilakunya" },
-      { word: "Pradipta", aksara: "ꦥꦿꦢꦶꦥ꧀ꦠ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Cahaya yang bersinar terang benderang", phrase: "memancarkan sinar kecerdasan dan kebaikan" },
-      { word: "Raden", aksara: "ꦫꦢꦺꦤ꧀", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Gelar kebangsawanan dan keluhuran martabat Jawa", phrase: "menjunjung martabat dan keluhuran budi" },
-      { word: "Resi", aksara: "ꦉꦱꦶ", gender: "kakung", theme: "kebijaksanaan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Orang suci yang bijaksana dan mendalami ilmu", phrase: "mendalami ilmu kebijaksanaan dan kesucian hati" },
-      { word: "Sagara", aksara: "ꦱꦒꦫ", gender: "kakung", theme: "kebijaksanaan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Samudra luas yang sabar menampung segala aliran", phrase: "berhati lapang dan sabar seluas samudra" },
-      { word: "Sekararum", aksara: "ꦱꦼꦏꦂꦲꦫꦸꦩ꧀", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Bunga harum yang mewangi dengan kebajikan", phrase: "menebarkan keharuman nama baik dan kebajikan" },
-      { word: "Surya", aksara: "ꦱꦸꦂꦪ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Matahari yang menjadi sumber cahaya dan energi alam", phrase: "menjadi sumber terang dan semangat bagi sesama" },
-      { word: "Tirtayasa", aksara: "ꦠꦶꦂꦠꦪꦱ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Air suci yang membawa jasa kemakmuran", phrase: "mengalirkan berkah dan kemakmuran bagi sesama" },
-      { word: "Wani", aksara: "ꦮꦤꦶ", gender: "kakung", theme: "kepemimpinan", posHint: 1, sourceType: "bausastra", sourceLabel: "Bausastra Jawa (Poerwadarminta)", meaning: "Berani menegakkan kebenaran dan keadilan", phrase: "berani menegakkan kebenaran tanpa rasa takut" },
-      { word: "Wibisana", aksara: "ꦮꦶꦧꦶꦱꦤ", gender: "kakung", theme: "kebijaksanaan", posHint: 1, sourceType: "kuno", sourceLabel: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)", meaning: "Kesatria bijak yang teguh berpihak pada kebenaran", phrase: "teguh berpihak pada jalan kebenaran dan kebijaksanaan" },
-
-      // --- ADOPSI & ADAPTASI ARAB - JAWA (PAUGERAN REKAN KAJ I 2021) ---
-      { word: "Muhammad", aksara: "ꦩꦸꦲ꦳ꦩ꧀ꦩꦢ꧀", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Yang terpuji akhlak dan perilakunya", phrase: "meneladani akhlak mulia lagi terpuji" },
-      { word: "Ahmad", aksara: "ꦄꦃꦩꦢ꧀", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Sangat terpuji dan berbudi pekerti luhur", phrase: "senantiasa terpuji budi pekertinya" },
-      { word: "Rahman", aksara: "ꦫꦃꦩꦤ꧀", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Penuh kasih sayang dan belas kasih kepada sesama", phrase: "dilimpahi sifat pengasih dan penyayang sesama" },
-      { word: "Rahmat", aksara: "ꦫꦃꦩꦠ꧀", gender: "kakung", theme: "kesejahteraan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Karunia, berkah, dan kasih sayang Tuhan", phrase: "menjadi pembawa berkah dan karunia Tuhan" },
-      { word: "Nur", aksara: "ꦤꦸꦂ", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Cahaya petunjuk Ilahi yang menerangi hati", phrase: "memancarkan cahaya petunjuk dan kebaikan" },
-      { word: "Syafaat", aksara: "ꦱꦾꦔꦠ꧀", gender: "kakung", theme: "kesejahteraan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Pertolongan dan pembelaan dalam kebaikan", phrase: "menjadi penolong yang membawa kebaikan bagi banyak orang" },
-      { word: "Fikri", aksara: "ꦥ꦳ꦶꦏꦿꦶ", gender: "kakung", theme: "kebijaksanaan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Pemikiran cerdas, mendalam, dan bijaksana", phrase: "dianugerahi pemikiran cerdas dan jernih" },
-      { word: "Fahrul", aksara: "ꦥ꦳ꦃꦫꦸꦭ꧀", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Kebanggaan dan kemuliaan keluarga serta umat", phrase: "menjadi kebanggaan dan kemuliaan keluarga" },
-      { word: "Maulana", aksara: "ꦩꦻꦴꦭꦤ", gender: "kakung", theme: "kepemimpinan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Diftong)", meaning: "Pelindung, pemimpin, dan penuntun yang dihormati", phrase: "menjadi pelindung dan penuntun yang dihormati" },
-      { word: "Ghani", aksara: "ꦓꦤꦶ", gender: "kakung", theme: "kesejahteraan", posHint: 2, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Mahaprana/Rekan)", meaning: "Berkecukupan, kaya hati, dan dermawan", phrase: "dikaruniai kecukupan rezeki dan kedermawanan hati" },
-      { word: "Hakim", aksara: "ꦲ꦳ꦏꦶꦩ꧀", gender: "kakung", theme: "kebijaksanaan", posHint: 2, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Bijaksana, adil, dan arif dalam memutuskan perkara", phrase: "bersikap adil dan bijaksana dalam segala urusan" },
-      { word: "Ihsan", aksara: "ꦆꦃꦱꦤ꧀", gender: "kakung", theme: "keteguhan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Kebaikan tulus dan kesempurnaan amal perbuatan", phrase: "senantiasa berbuat kebaikan dengan tulus ikhlas" },
-      { word: "Ilham", aksara: "ꦆꦭ꧀ꦲꦩ꧀", gender: "kakung", theme: "kebijaksanaan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Petunjuk batin yang baik dan inspirasi luhur", phrase: "mendapat petunjuk batin dan inspirasi kebaikan" },
-      { word: "Fajar", aksara: "ꦥ꦳ꦗꦂ", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Cahaya pagi yang membawa harapan baru", phrase: "membawa cahaya harapan baru bagi lingkungan" },
-      { word: "Anisa", aksara: "ꦄꦤꦶꦱ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Perempuan yang lembut hati, ramah, dan menyenangkan", phrase: "berhati lembut, ramah, dan menenangkan jiwa" },
-      { word: "Anis", aksara: "ꦄꦤꦶꦱ꧀", gender: "netral", theme: "keindahan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Sahabat karib yang ramah, lembut budi, dan menyenangkan", phrase: "berpembawaan ramah, lembut hati, dan menyejukkan sesama" },
-      { word: "Laila", aksara: "ꦭꦻꦭ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Diftong)", meaning: "Keindahan malam yang tenang dan penuh pesona", phrase: "memiliki ketenangan dan pesona budi yang anggun" },
-      { word: "Laili", aksara: "ꦭꦻꦭꦶ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Diftong)", meaning: "Mutiara malam yang bercahaya lembut", phrase: "bercahaya lembut dan menyejukkan hati" },
-      { word: "Zahra", aksara: "ꦗ꦳ꦃꦫ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Bunga yang mekar indah dan bercahaya cemerlang", phrase: "mekar indah dan cemerlang akhlaknya" },
-      { word: "Aminah", aksara: "ꦄꦩꦶꦤꦃ", gender: "putri", theme: "keteguhan", posHint: 2, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Dapat dipercaya, jujur, dan membawa rasa aman", phrase: "menjadi pribadi amanah yang dapat dipercaya" },
-      { word: "Fatimah", aksara: "ꦥ꦳ꦠꦶꦩꦃ", gender: "putri", theme: "keteguhan", posHint: 0, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Perempuan lembut yang terjaga kesucian budinya", phrase: "terjaga kesucian budi dan keteguhan imannya" },
-      { word: "Latifah", aksara: "ꦭꦠꦶꦥ꦳ꦃ", gender: "putri", theme: "kebijaksanaan", posHint: 2, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa (Paugeran Rekan)", meaning: "Lemah lembut, halus budi bahasanya, dan penuh kasih", phrase: "halus budi bahasanya serta penuh kasih sayang" },
-      { word: "Salsabila", aksara: "ꦱꦭ꧀ꦱꦧꦶꦭ", gender: "putri", theme: "kesejahteraan", posHint: 2, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Mata air surga yang jernih dan menyejukkan", phrase: "mengalirkan kejernihan hati dan kesejukan hidup" },
-      { word: "Salma", aksara: "ꦱꦭ꧀ꦩ", gender: "putri", theme: "kesejahteraan", posHint: 1, sourceType: "arab", sourceLabel: "Adopsi Arab – Jawa", meaning: "Selamat, damai, dan terlindungi dari keburukan", phrase: "senantiasa selamat, damai, dan tenteram hidupnya" },
-
-      // --- ADOPSI & ADAPTASI EROPA - JAWA (PAUGERAN REKAN & TALING KAJ I 2021) ---
-      { word: "Kevin", aksara: "ꦏꦺꦥ꦳ꦶꦤ꧀", gender: "kakung", theme: "keindahan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Keltik/Irlandia)", meaning: "Rupawan pembawaannya, lembut hati, dan luhur budi", phrase: "berpembawaan rupawan, lembut hati, dan berbudi" },
-      { word: "Stefanus", aksara: "ꦱ꧀ꦠꦺꦥ꦳ꦤꦸꦱ꧀", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Yunani/Latin)", meaning: "Mahkota kehormatan dan kemenangan yang mulia", phrase: "menyandang mahkota kehormatan dan kemuliaan" },
-      { word: "Viktor", aksara: "ꦮ꦳ꦶꦏ꧀ꦠꦺꦴꦂ", gender: "kakung", theme: "kepemimpinan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Latin)", meaning: "Pemenang yang tangguh mengatasi rintangan", phrase: "menjadi pemenang yang tangguh dalam kebaikan" },
-      { word: "Yohanes", aksara: "ꦪꦺꦴꦲꦤꦼꦱ꧀", gender: "kakung", theme: "kesejahteraan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Yunani/Ibrani)", meaning: "Tuhan Maha Pengasih yang melimpahkan rahmat", phrase: "dilimpahi rahmat dan kasih karunia Tuhan" },
-      { word: "Fabian", aksara: "ꦥ꦳ꦧꦶꦪꦤ꧀", gender: "kakung", theme: "kesejahteraan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Latin)", meaning: "Penumbuh kemakmuran dan hasil kerja yang subur", phrase: "menumbuhkan kemakmuran dan keberhasilan" },
-      { word: "Gabriel", aksara: "ꦒꦧꦿꦶꦪꦺꦭ꧀", gender: "kakung", theme: "keteguhan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Ibrani/Latin)", meaning: "Kekuatan dari Tuhan yang membawa kabar baik", phrase: "dianugerahi kekuatan Tuhan dan pembawa kabar baik" },
-      { word: "Rafael", aksara: "ꦫꦥ꦳ꦲꦺꦭ꧀", gender: "kakung", theme: "kesejahteraan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Ibrani/Latin)", meaning: "Penyembuh dan penyejuk jiwa yang penuh berkah", phrase: "menjadi penyejuk dan penyembuh bagi sesama" },
-      { word: "Albertus", aksara: "ꦄꦭ꧀ꦧꦺꦂꦠꦸꦱ꧀", gender: "kakung", theme: "kebijaksanaan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Jermanik/Latin)", meaning: "Bangsawan budi yang cerdas dan cemerlang", phrase: "berbudi luhur, cerdas, dan cemerlang pikirannya" },
-      { word: "Felix", aksara: "ꦥ꦳ꦺꦭꦶꦑ꦳꧀", gender: "kakung", theme: "kesejahteraan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Latin)", meaning: "Beruntung, penuh sukacita, dan diberkahi", phrase: "selalu dilimpahi keberuntungan dan sukacita" },
-      { word: "Kayla", aksara: "ꦏꦻꦭ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Paugeran Diftong)", meaning: "Mahkota keindahan yang murni dan anggun", phrase: "menjadi mahkota keindahan yang murni dan anggun" },
-      { word: "Clara", aksara: "ꦏ꧀ꦭꦫ", gender: "putri", theme: "keindahan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Latin)", meaning: "Terang benderang, jernih hati, dan cemerlang", phrase: "berhati jernih dan bercahaya cemerlang" },
-      { word: "Kristina", aksara: "ꦏꦿꦶꦱ꧀ꦠꦶꦤ", gender: "putri", theme: "keteguhan", posHint: 0, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Yunani/Latin)", meaning: "Pembawa cahaya kasih dan kesetiaan iman", phrase: "teguh dalam kesetiaan iman dan kasih sayang" },
-      { word: "Helena", aksara: "ꦲꦺꦭꦺꦤ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Yunani)", meaning: "Obor cahaya terang yang memancarkan keindahan", phrase: "menjadi obor cahaya yang memancarkan keindahan" },
-      { word: "Silvia", aksara: "ꦱꦶꦭ꧀ꦮ꦳ꦶꦪ", gender: "putri", theme: "keindahan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Latin)", meaning: "Keasrian alam yang meneduhkan dan harmonis", phrase: "membawa kesejukan dan keharmonisan alami" },
-      { word: "Veronika", aksara: "ꦮ꦳ꦺꦫꦺꦴꦤꦶꦏ", gender: "putri", theme: "keteguhan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Yunani/Latin)", meaning: "Pembawa kemenangan sejati dan ketulusan hati", phrase: "membawa kemenangan sejati lewat ketulusan hati" },
-      { word: "Aurelia", aksara: "ꦎꦴꦫꦺꦭꦶꦪ", gender: "putri", theme: "kesejahteraan", posHint: 1, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Latin)", meaning: "Cahaya keemasan yang mulia dan bercahaya", phrase: "memancarkan kemuliaan bagai cahaya keemasan" },
-      { word: "Natasya", aksara: "ꦤꦠꦯ", gender: "putri", theme: "kesejahteraan", posHint: 2, sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Slavia/Latin)", meaning: "Kelahiran harapan baru dan kebahagiaan hidup", phrase: "menjadi lambang harapan baru dan kebahagiaan" }
+      // --- ADOPSI & ADAPTASI EROPA – JAWA ---
+      { word: "Kevin", aksara: "ꦏꦺꦥ꦳ꦶꦤ꧀", gender: "kakung", theme: "keindahan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Lahir dengan kebaikan, ramah, dan tampan budinya", phrase: "tumbuh ramah, baik hati, dan penuh pesona" },
+      { word: "Kayla", aksara: "ꦏꦻꦭ", gender: "putri", theme: "keindahan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Diftong)", meaning: "Mahkota kemuliaan yang murni dan bercahaya", phrase: "menjunjung mahkota kemuliaan dan kesucian" },
+      { word: "Kristina", aksara: "ꦏꦿꦶꦱ꧀ꦠꦶꦤ", gender: "putri", theme: "keteguhan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Teguh dalam keyakinan, kasih, dan kebaikan", phrase: "teguh memegang keyakinan dan kasih" },
+      { word: "Stefanus", aksara: "ꦱ꧀ꦠꦺꦥ꦳ꦤꦸꦱ꧀", gender: "kakung", theme: "kepemimpinan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Mahkota kemenangan dan kehormatan", phrase: "meraih mahkota kemenangan yang terhormat" },
+      { word: "Viktor", aksara: "ꦮ꦳ꦶꦏ꧀ꦠꦺꦴꦂ", gender: "kakung", theme: "kepemimpinan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Sang pemenang yang tangguh dan berani", phrase: "menjadi pemenang yang tangguh dan berani" },
+      { word: "Yohanes", aksara: "ꦪꦺꦴꦲꦤꦼꦱ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Tuhan itu Maha Pemurah dan penuh kasih", phrase: "dilimpahi kemurahan dan kasih sayang" },
+      { word: "Fabian", aksara: "ꦥ꦳ꦧꦶꦪꦤ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Pembawa pertumbuhan, kesuburan, dan kemakmuran", phrase: "menghadirkan pertumbuhan dan kemakmuran" },
+      { word: "Gabriel", aksara: "ꦒꦧꦿꦶꦪꦺꦭ꧀", gender: "kakung", theme: "keteguhan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Kekuatan dari Tuhan yang melindungi", phrase: "dianugerahi kekuatan lahir dan batin" },
+      { word: "Rafael", aksara: "ꦫꦥ꦳ꦲꦺꦭ꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Tuhan menyembuhkan dan memulihkan kehidupan", phrase: "membawa pemulihan dan kebahagiaan" },
+      { word: "Albertus", aksara: "ꦄꦭ꧀ꦧꦺꦂꦠꦸꦱ꧀", gender: "kakung", theme: "kebijaksanaan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Bangsawan yang cemerlang dan mulia pikirannya", phrase: "memiliki kecemerlangan budi yang mulia" },
+      { word: "Felix", aksara: "ꦥ꦳ꦺꦭꦶꦑ꦳꧀", gender: "kakung", theme: "kesejahteraan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Berbahagia, beruntung, dan sejahtera", phrase: "dilimpahi kebahagiaan dan keberuntungan" },
+      { word: "Helena", aksara: "ꦲꦺꦭꦺꦤ", gender: "putri", theme: "keindahan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Cahaya obor yang terang dan menuntun", phrase: "menjadi cahaya terang yang menuntun" },
+      { word: "Silvia", aksara: "ꦱꦶꦭ꧀ꦮ꦳ꦶꦪ", gender: "putri", theme: "kesejahteraan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Rimba hijau yang teduh, sejuk, dan lestari", phrase: "menghadirkan keteduhan dan kelestarian hidup" },
+      { word: "Veronika", aksara: "ꦮ꦳ꦺꦫꦺꦴꦤꦶꦏ", gender: "putri", theme: "keteguhan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa (Rekan)", meaning: "Pembawa kemenangan sejati dan kebenaran", phrase: "membawa kebenaran dan kemenangan sejati" },
+      { word: "Aurelia", aksara: "ꦎꦴꦫꦺꦭꦶꦪ", gender: "putri", theme: "keindahan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Keemasan yang berkilau dan sangat berharga", phrase: "memancarkan kemuliaan berkilau bagai emas" },
+      { word: "Natasya", aksara: "ꦤꦠꦯ", gender: "putri", theme: "kesejahteraan", sourceType: "eropa", sourceLabel: "Adopsi Eropa – Jawa", meaning: "Kelahiran baru yang membawa suka cita dan harapan", phrase: "membawa suka cita dan harapan baru" }
     ];
 
     /**
      * ============================================================================
-     * PEMBERSIH TANDA BACA & PELESTARIAN ORTOGRAFI ARKAIS PADA AKSARA JAWA
-     * - Menghilangkan [꧋] di awal serta [꧈], [꧉] di akhir penulisan nama
-     * - Setiap aksara ꦱ yang mendapat pasangan ꦮ, ꦗ, ꦕ berubah menjadi ꦯ
-     * - Setiap aksara ꦱ yang mendapat pasangan ꦩ berubah menjadi ꦰ
-     * ============================================================================
-     */
-    function formatCleanAksaraName(rawAksara) {
-      if (!rawAksara) return "";
-      return String(rawAksara)
-        .replace(/^[꧋\s]+/g, "")
-        .replace(/[꧈꧉\s]+$/g, "")
-        .replace(/ꦱ꧀([ꦮꦗꦕ])/g, "ꦯ꧀$1")
-        .replace(/(?<!ꦏ꧀)ꦱ꧀ꦩ/g, "ꦰ꧀ꦩ")
-        .trim();
-    }
-
-    /**
-     * ============================================================================
-     * SINTESIS RANGKAIAN MAKNA & DOA DARI 3 UNSUR KATA
+     * FUNGSI GENERATOR, RENDERER, GLOSARIUM, FAVORIT, & PRINT/PDF
      * ============================================================================
      */
     function synthesizePhilosophy(words, gender) {
       const subject =
         gender === "kakung"
-          ? "Sosok laki-laki yang diharapkan"
+          ? "Sosok laki-laki"
           : gender === "putri"
-          ? "Sosok perempuan yang diharapkan"
-          : "Insan mulia yang diharapkan";
-
-      const p1 = words[0].phrase;
-      const p2 = words[1].phrase;
-      const p3 = words[2].phrase;
-
-      return `${subject} ${p1}, senantiasa ${p2}, serta ${p3}.`;
+          ? "Sosok perempuan"
+          : "Insan mulia";
+      return `${subject} yang diharapkan ${words[0].phrase}, ${words[1].phrase}, serta ${words[2].phrase}.`;
     }
 
-    /**
-     * ============================================================================
-     * ALGORITMA PERANGKAI NAMA JAWA 3 KATA YANG HARMONIS
-     * ============================================================================
-     */
-    function getFilteredPool(gender, theme, sourceType) {
+    function getFilteredPool(gender, theme, source) {
       let pool = JAVANESE_LEXICON.filter(item => {
-        // Filter Gender: jika memilih kakung, izinkan kakung + netral; jika putri, izinkan putri + netral
-        const genderMatch =
-          gender === "all"
-            ? true
-            : gender === "netral"
-            ? item.gender === "netral"
-            : item.gender === gender || item.gender === "netral";
-
-        // Filter Sumber Pustaka
-        const sourceMatch =
-          sourceType === "all" ? true : item.sourceType === sourceType;
-
-        return genderMatch && sourceMatch;
+        const matchGender = gender === "all" || item.gender === gender || item.gender === "netral";
+        const matchTheme = theme === "all" || item.theme === theme;
+        const matchSource = source === "all" || item.sourceType === source;
+        return matchGender && matchTheme && matchSource;
       });
-
-      // Jika filter tema dipilih spesifik, prioritaskan kata dengan tema tersebut (70% bobot)
-      // namun tetap menyertakan kata penutup harapan/kesejahteraan agar rangkaian 3 kata tetap alami
-      if (theme !== "all") {
-        const themePool = pool.filter(item => item.theme === theme);
-        if (themePool.length >= 6) {
-          return { primaryPool: themePool, secondaryPool: pool };
-        }
+      if (pool.length < 3) {
+        pool = JAVANESE_LEXICON.filter(item => {
+          const matchGender = gender === "all" || item.gender === gender || item.gender === "netral";
+          return matchGender;
+        });
       }
-
-      return { primaryPool: pool, secondaryPool: pool };
+      if (pool.length < 3) pool = [...JAVANESE_LEXICON];
+      return pool;
     }
 
-    function buildSingleCombo(gender, theme, sourceType, customWordObj, existingSignatures) {
-      const { primaryPool, secondaryPool } = getFilteredPool(gender, theme, sourceType);
+    function buildNameCombo(gender, theme, source, customWord, customPos) {
+      const pool = getFilteredPool(gender, theme, source);
+      const chosen = [];
+      const used = new Set();
 
-      for (let attempt = 0; attempt < 40; attempt++) {
-        const chosen = [null, null, null];
-
-        // Jika pengguna menyisipkan kata pilihan sendiri pada posisi tertentu
-        if (customWordObj) {
-          chosen[customWordObj.pos] = customWordObj.entry;
-        }
-
-        for (let pos = 0; pos < 3; pos++) {
-          if (chosen[pos]) continue;
-
-          // Posisi 0 & 1 fokus ke primaryPool (tema pilihan), Posisi 2 boleh memadukan secondaryPool (doa akhir)
-          const activePool =
-            pos === 2 && theme !== "all" && Math.random() < 0.45
-              ? secondaryPool
-              : primaryPool;
-
-          // Utamakan kata yang memiliki kecocokan posisi (posHint) agar rima dan struktur Jawa otentik
-          let candidates = activePool.filter(
-            item =>
-              (item.posHint === pos || item.posHint === "any") &&
-              !chosen.some(c => c && c.word.toLowerCase() === item.word.toLowerCase())
-          );
-
-          if (candidates.length === 0) {
-            candidates = activePool.filter(
-              item => !chosen.some(c => c && c.word.toLowerCase() === item.word.toLowerCase())
-            );
-          }
-
-          // Hindari pengulangan huruf awal atau akhiran persis sama berturut-turut untuk keindahan fonetik
-          const prevWord = pos > 0 && chosen[pos - 1] ? chosen[pos - 1].word : "";
-          const phoneticCandidates = candidates.filter(c => {
-            if (!prevWord) return true;
-            return c.word.slice(0, 3).toLowerCase() !== prevWord.slice(0, 3).toLowerCase();
-          });
-
-          const finalCandidates =
-            phoneticCandidates.length > 0 ? phoneticCandidates : candidates;
-
-          chosen[pos] = pickRandom(finalCandidates);
-        }
-
-        const fullName = chosen.map(w => w.word).join(" ");
-        if (!existingSignatures.has(fullName)) {
-          existingSignatures.add(fullName);
-          return {
-            fullName,
-            words: chosen,
-            gender,
-            theme,
-            philosophy: synthesizePhilosophy(chosen, gender)
-          };
-        }
+      if (customWord) {
+        const resolved = resolveWordMeaningFromCorpus(customWord, customPos);
+        used.add(resolved.word.toLowerCase());
+        chosen[customPos] = resolved;
       }
 
-      // Fallback aman
-      const fallbackWords = [primaryPool[0], primaryPool[1], primaryPool[2]];
+      for (let i = 0; i < 3; i++) {
+        if (chosen[i]) continue;
+        let candidates = pool.filter(item => !used.has(item.word.toLowerCase()));
+        if (candidates.length === 0) {
+          candidates = JAVANESE_LEXICON.filter(item => !used.has(item.word.toLowerCase()));
+        }
+        const pick = pickRandom(candidates);
+        used.add(pick.word.toLowerCase());
+        chosen[i] = pick;
+      }
+
       return {
-        fullName: fallbackWords.map(w => w.word).join(" "),
-        words: fallbackWords,
+        fullName: chosen.map(w => w.word).join(" "),
+        words: chosen,
         gender,
         theme,
-        philosophy: synthesizePhilosophy(fallbackWords, gender)
+        philosophy: synthesizePhilosophy(chosen, gender)
       };
     }
 
-    function generateNames() {
-      const gender = document.getElementById("filter-gender").value;
-      const theme = document.getElementById("filter-theme").value;
-      const sourceType = document.getElementById("filter-source").value;
-      const customRaw = document.getElementById("custom-word-input").value.trim();
-      const customPos = parseInt(document.getElementById("custom-word-pos").value, 10);
+    function renderMainResult(combo) {
+      if (!combo) return;
+      document.getElementById("main-full-name").textContent = combo.fullName;
+      document.getElementById("main-aksara-jawa").textContent = buildScriptoContinuaAksara(combo.words);
 
-      let customWordObj = null;
-      if (customRaw.length > 0) {
-        const cleanWord = capitalizeWord(customRaw.replace(/[^a-zA-Z\s'-]/g, ""));
-        if (cleanWord) {
-          const lowerClean = cleanWord.toLowerCase();
-
-          // 1. Cek kecocokan persis di database pustaka Jawa (Bausastra / Jawa Kuno)
-          const exactMatch = JAVANESE_LEXICON.find(
-            item => item.word.toLowerCase() === lowerClean
-          );
-
-          if (exactMatch) {
-            customWordObj = {
-              pos: customPos,
-              entry: {
-                ...exactMatch,
-                posHint: customPos,
-                sourceLabel: `${exactMatch.sourceLabel} • Kata Pilihan/Keluarga`,
-                phrase: `${exactMatch.phrase} sebagai penerus trah ${cleanWord}`
-              }
-            };
-          } else {
-            // 2. Analisis komponen leksikon Jawa yang terkandung dalam kata majemuk/nama keluarga
-            //    (misal: "Suryawijaya" -> mengandung unsur "Surya" & "Wijaya")
-            const rootMatches = JAVANESE_LEXICON.filter(
-              item =>
-                item.word.length >= 4 &&
-                lowerClean.includes(item.word.toLowerCase())
-            ).sort((a, b) => b.word.length - a.word.length);
-
-            // 3. Cek leksikon tambahan nama keluarga / unsur Jawa klasik yang umum dipakai
-            const FAMILY_ROOT_LEXICON = [
-              { root: "surya", meaning: "matahari yang menerangi kehidupan", phrase: "memancarkan terang kebaikan bagai surya", source: "Kamus Jawa Kuno (Zoetmulder)" },
-              { root: "kusumo", meaning: "bunga mulia lambang keluhuran", phrase: "menebarkan keharuman budi luhur", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "hadiningrat", meaning: "keluhuran dan kemuliaan dunia", phrase: "menjunjung keluhuran martabat keluarga", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "ningrat", meaning: "keluhuran budi dan martabat terhormat", phrase: "menjaga kehormatan dan keluhuran budi", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "wardhana", meaning: "pertumbuhan, kemakmuran, dan kemajuan", phrase: "tumbuh berkembang dalam kemakmuran dan kebajikan", source: "Kamus Jawa Kuno (Zoetmulder)" },
-              { root: "wardani", meaning: "kesucian hati dan kemuliaan budi", phrase: "memelihara kesucian hati dan kemuliaan", source: "Kamus Jawa Kuno (Zoetmulder)" },
-              { root: "pranata", meaning: "tatanan yang harmonis dan bijaksana", phrase: "menata kehidupan dengan bijaksana dan selaras", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "saputra", meaning: "putra utama penerus kebajikan keluarga", phrase: "menjadi putra utama penerus keluhuran keluarga", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "saputri", meaning: "putri utama permata keluhuran keluarga", phrase: "menjadi putri utama kebanggaan keluarga", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "putra", meaning: "anak laki-laki penerus harapan keluarga", phrase: "menjadi penerus harapan luhur keluarga", source: "Kamus Jawa Kuno (Zoetmulder)" },
-              { root: "putri", meaning: "anak perempuan permata hati keluarga", phrase: "menjadi permata hati penerus kemuliaan", source: "Kamus Jawa Kuno (Zoetmulder)" },
-              { root: "agung", meaning: "besar jiwa, luhur, dan mulia", phrase: "berjiwa besar, agung, dan mulia", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "bagas", meaning: "sehat kuat lahir batin serta tangguh", phrase: "dianugerahi kesehatan, kekuatan, dan ketangguhan", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "handayani", meaning: "memberi daya kekuatan dan dorongan kebaikan", phrase: "memberi daya semangat dan kebaikan bagi sesama", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "purnomo", meaning: "bulan purnama yang utuh dan bercahaya", phrase: "memancarkan cahaya keutuhan hidup bagai purnama", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "susilo", meaning: "berakhlak baik, beradab, dan santun", phrase: "beradab luhur dan santun perilaku hidupnya", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "sentosa", meaning: "damai, kuat, dan sejahtera lahir batin", phrase: "hidup damai, kuat, dan sejahtera", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "herlambang", meaning: "pertanda keluhuran dan kewibawaan", phrase: "menjadi pertanda keluhuran dan kewibawaan", source: "Bausastra Jawa (Poerwadarminta)" },
-              { root: "setiawan", meaning: "insan yang teguh memegang kesetiaan", phrase: "teguh memegang kesetiaan dan amanah", source: "Bausastra Jawa (Poerwadarminta)" }
-            ];
-
-            const familyMatch = FAMILY_ROOT_LEXICON.find(f => lowerClean.includes(f.root));
-
-            let autoMeaning = "";
-            let autoPhrase = "";
-            let autoSource = "Identitas Keluarga • Rangkaian Pustaka Jawa";
-
-            if (rootMatches.length >= 2) {
-              const m1 = rootMatches[0];
-              const m2 = rootMatches[1];
-              autoMeaning = `Paduan makna dari unsur "${m1.word}" (${m1.meaning.toLowerCase()}) dan "${m2.word}" (${m2.meaning.toLowerCase()})`;
-              autoPhrase = `${m1.phrase} sekaligus ${m2.phrase}`;
-              autoSource = `Analisis Leksikon: ${m1.sourceLabel} & ${m2.sourceLabel}`;
-            } else if (rootMatches.length === 1) {
-              const m1 = rootMatches[0];
-              autoMeaning = `Nama keluarga berunsur "${m1.word}" yang bermakna ${m1.meaning.toLowerCase()}`;
-              autoPhrase = `${m1.phrase} sebagai penerus trah ${cleanWord}`;
-              autoSource = `Analisis Unsur "${m1.word}" • ${m1.sourceLabel}`;
-            } else if (familyMatch) {
-              autoMeaning = `Nama keluarga berakar kata "${capitalizeWord(familyMatch.root)}" yang bermakna ${familyMatch.meaning}`;
-              autoPhrase = `${familyMatch.phrase} dalam naungan keluarga ${cleanWord}`;
-              autoSource = `Analisis Leksikon • ${familyMatch.source}`;
-            } else {
-              autoMeaning = `Nama keluarga "${cleanWord}" sebagai pengikat jati diri, asal-usul, dan keluhuran trah`;
-              autoPhrase = `menjaga kehormatan serta meneruskan keluhuran keluarga ${cleanWord}`;
-            }
-
-            customWordObj = {
-              pos: customPos,
-              entry: {
-                word: cleanWord,
-                aksara: latinToAksaraSimplified(cleanWord),
-                gender: gender === "all" ? "netral" : gender,
-                theme: theme === "all" ? "keteguhan" : theme,
-                posHint: customPos,
-                sourceType: "custom",
-                sourceLabel: autoSource,
-                meaning: autoMeaning,
-                phrase: autoPhrase
-              }
-            };
-          }
-        }
-      }
-
-      const usedSignatures = new Set();
-      currentMainCombo = buildSingleCombo(gender, theme, sourceType, customWordObj, usedSignatures);
-
-      currentAlternatives = [];
-      for (let i = 0; i < 5; i++) {
-        currentAlternatives.push(
-          buildSingleCombo(gender, theme, sourceType, customWordObj, usedSignatures)
-        );
-      }
-
-      renderMainResult();
-      renderAlternatives();
-    }
-
-    /**
-     * ============================================================================
-     * RENDER TAMPILAN NAMA UTAMA & ALTERNATIF
-     * ============================================================================
-     */
-    function renderMainResult() {
-      if (!currentMainCombo) return;
-
-      document.getElementById("main-full-name").textContent = currentMainCombo.fullName;
-      document.getElementById("main-aksara-jawa").textContent =
-        formatCleanAksaraName(buildScriptoContinuaAksara(currentMainCombo.words));
-
-      // Pills metadata
-      const metaContainer = document.getElementById("main-meta-pills");
-      metaContainer.innerHTML = `
-        <span class="pill">👤 ${GENDER_LABELS[currentMainCombo.gender] || "Harmoni"}</span>
-        <span class="pill">✦ Nuansa: ${THEME_LABELS[currentMainCombo.theme]}</span>
+      const metaPills = document.getElementById("main-meta-pills");
+      metaPills.innerHTML = `
+        <span class="pill">👤 ${GENDER_LABELS[combo.gender] || "Harmoni"}</span>
+        <span class="pill">✦ ${THEME_LABELS[combo.theme] || "Harmoni Semesta"}</span>
       `;
 
-      // Rincian 3 Kata
-      const posNames = [
-        "Kata 1 • Nama Depan (Pembuka)",
+      const labels = [
+        "Kata 1 • Nama Depan",
         "Kata 2 • Nama Tengah (Inti Budi)",
         "Kata 3 • Nama Belakang (Harapan)"
       ];
 
-      const breakdownContainer = document.getElementById("main-word-breakdown");
-      breakdownContainer.innerHTML = currentMainCombo.words
+      document.getElementById("main-word-breakdown").innerHTML = combo.words
         .map(
           (w, idx) => `
           <div class="word-box">
             <div>
-              <div class="word-position">${posNames[idx]}</div>
+              <div class="word-position">${labels[idx]}</div>
               <div class="word-term">${w.word}</div>
               <div class="aksara-word-sub">${formatCleanAksaraName(w.aksara || latinToAksaraSimplified(w.word))}</div>
               <p class="word-meaning">${w.meaning}.</p>
@@ -2051,38 +2096,27 @@
         )
         .join("");
 
-      document.getElementById("main-philosophy-text").textContent =
-        currentMainCombo.philosophy;
+      document.getElementById("main-philosophy-text").textContent = combo.philosophy;
     }
 
-    function renderAlternatives() {
+    function renderAlternatives(alts) {
       const grid = document.getElementById("alternatives-grid");
-      grid.innerHTML = currentAlternatives
+      grid.innerHTML = alts
         .map(
-          (alt, index) => `
+          (alt, idx) => `
           <article class="alt-card">
             <div>
               <div class="alt-name">${alt.fullName}</div>
-              <div class="aksara-alt" title="Paugeran Simplified KAJ I 2021 (Scripto Continua)">
-                ${formatCleanAksaraName(buildScriptoContinuaAksara(alt.words))}
-              </div>
+              <div class="aksara-alt">${buildScriptoContinuaAksara(alt.words)}</div>
               <div class="alt-breakdown">
-                <strong>${alt.words[0].word}</strong> (${alt.words[0].meaning.split(",")[0].toLowerCase()}) •
-                <strong>${alt.words[1].word}</strong> (${alt.words[1].meaning.split(",")[0].toLowerCase()}) •
-                <strong>${alt.words[2].word}</strong> (${alt.words[2].meaning.split(",")[0].toLowerCase()})
+                ${alt.words.map(w => `<strong>${w.word}</strong>: ${w.meaning}`).join(" • ")}
               </div>
               <p class="alt-meaning">"${alt.philosophy}"</p>
             </div>
             <div class="alt-actions">
-              <button type="button" class="btn-sm" onclick="promoteAlternative(${index})">
-                ⬆ Jadikan Utama
-              </button>
-              <button type="button" class="btn-sm" onclick="saveComboToFavorites(currentAlternatives[${index}])">
-                ★ Simpan
-              </button>
-              <button type="button" class="btn-sm" onclick="copyComboText(currentAlternatives[${index}])">
-                📋 Salin
-              </button>
+              <button type="button" class="btn-sm" onclick="promoteAlternative(${idx})">✦ Jadikan Utama</button>
+              <button type="button" class="btn-sm" onclick="saveAltToFav(${idx})">★ Simpan</button>
+              <button type="button" class="btn-sm" onclick="copyAlt(${idx})">📋 Salin</button>
             </div>
           </article>
         `
@@ -2090,357 +2124,83 @@
         .join("");
     }
 
-    function promoteAlternative(index) {
-      const selected = currentAlternatives[index];
-      if (!selected) return;
-      const previousMain = currentMainCombo;
-      currentMainCombo = selected;
-      currentAlternatives[index] = previousMain;
-      renderMainResult();
-      renderAlternatives();
-      document.getElementById("result-area").scrollIntoView({ behavior: "smooth" });
-      showToast(`✦ "${selected.fullName}" dipilih sebagai Nama Utama!`);
+    function generateNames() {
+      const gender = document.getElementById("filter-gender").value;
+      const theme = document.getElementById("filter-theme").value;
+      const source = document.getElementById("filter-source").value;
+      const customWord = document.getElementById("custom-word-input").value.trim();
+      const customPos = parseInt(document.getElementById("custom-word-pos").value, 10) || 0;
+
+      currentMainCombo = buildNameCombo(gender, theme, source, customWord, customPos);
+      currentAlternatives = [];
+      const seen = new Set([currentMainCombo.fullName]);
+
+      let attempts = 0;
+      while (currentAlternatives.length < 5 && attempts < 30) {
+        attempts++;
+        const alt = buildNameCombo(gender, theme, source, customWord, customPos);
+        if (!seen.has(alt.fullName)) {
+          seen.add(alt.fullName);
+          currentAlternatives.push(alt);
+        }
+      }
+
+      renderMainResult(currentMainCombo);
+      renderAlternatives(currentAlternatives);
     }
 
-    function formatComboForShare(combo) {
-      const aksaraFull = formatCleanAksaraName(buildScriptoContinuaAksara(combo.words));
-      const details = combo.words
-        .map((w, i) => `  ${i + 1}. ${w.word} (${formatCleanAksaraName(w.aksara || latinToAksaraSimplified(w.word))}): ${w.meaning} [${w.sourceLabel}]`)
-        .join("\n");
-      return `NAMA JAWA: ${combo.fullName}\nAKSARA JAWA (KAJ I 2021 - Scripto Continua): ${aksaraFull}\n\nRincian Kata:\n${details}\n\nArti & Doa Rangkaian:\n${combo.philosophy}`;
-    }
+    window.promoteAlternative = function (idx) {
+      const chosen = currentAlternatives[idx];
+      if (!chosen) return;
+      currentMainCombo = chosen;
+      renderMainResult(chosen);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`✦ "${chosen.fullName}" ditampilkan sebagai rekomendasi utama.`);
+    };
+
+    window.saveAltToFav = function (idx) {
+      if (currentAlternatives[idx]) saveComboToFavorites(currentAlternatives[idx]);
+    };
+
+    window.copyAlt = function (idx) {
+      if (currentAlternatives[idx]) copyComboText(currentAlternatives[idx]);
+    };
 
     function copyComboText(combo) {
-      copyTextOffline(formatComboForShare(combo));
+      const aksara = buildScriptoContinuaAksara(combo.words);
+      const breakdown = combo.words.map(w => `- ${w.word}: ${w.meaning} (${w.sourceLabel})`).join("\n");
+      const text = `${combo.fullName}\nAksara Jawa: ${aksara}\n\nRincian:\n${breakdown}\n\nMakna & Doa:\n${combo.philosophy}`;
+      copyTextOffline(text);
     }
 
-    /**
-     * ============================================================================
-     * FITUR PENYIMPANAN FAVORIT (LOCALSTORAGE & EKSPOR TXT OFFLINE)
-     * ============================================================================
-     */
-    function loadFavorites() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        favorites = raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        favorites = [];
-      }
-      updateFavBadge();
-      renderFavorites();
-    }
-
-    function persistFavorites() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-      } catch (e) {
-        showToast("Penyimpanan lokal peramban penuh.");
-      }
-      updateFavBadge();
-      renderFavorites();
-    }
-
-    function updateFavBadge() {
-      document.getElementById("fav-count-badge").textContent = favorites.length;
-    }
-
-    function saveComboToFavorites(combo) {
-      if (!combo) return;
-      const exists = favorites.some(f => f.fullName === combo.fullName);
-      if (exists) {
-        showToast(`"${combo.fullName}" sudah ada di daftar favorit.`);
-        return;
-      }
-      favorites.unshift({
-        ...combo,
-        savedAt: new Date().toLocaleDateString("id-ID", {
-          day: "numeric",
-          month: "short",
-          year: "numeric"
-        })
-      });
-      persistFavorites();
-      showToast(`★ "${combo.fullName}" disimpan ke Favorit!`);
-    }
-
-    function removeFavorite(index) {
-      const removed = favorites.splice(index, 1)[0];
-      persistFavorites();
-      if (removed) {
-        showToast(`"${removed.fullName}" dihapus dari Favorit.`);
-      }
-    }
-
-    function renderFavorites() {
-      const container = document.getElementById("favorites-container");
-      if (favorites.length === 0) {
-        container.innerHTML = `
-          <div class="fav-empty">
-            Belum ada rangkaian nama yang disimpan.<br />
-            Klik tombol <strong>"★ Simpan ke Favorit"</strong> pada hasil nama untuk menyimpannya di perangkat ini.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = favorites
-        .map(
-          (fav, idx) => `
-          <div class="fav-item">
-            <div style="flex: 1; min-width: 240px;">
-              <div style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--sogan-dark);">
-                ${fav.fullName}
-              </div>
-              <div class="aksara-alt" style="margin: 0.35rem 0 0.5rem;">
-                ${formatCleanAksaraName(buildScriptoContinuaAksara(fav.words))}
-              </div>
-              <div style="font-size: 0.82rem; color: var(--sogan-muted); margin-bottom: 0.45rem;">
-                Disimpan pada ${fav.savedAt || "hari ini"} •
-                ${fav.words.map(w => `${w.word} (${w.meaning.split(",")[0].toLowerCase()})`).join(" • ")}
-              </div>
-              <div style="font-size: 0.92rem; color: #3B281C; font-style: italic;">
-                "${fav.philosophy}"
-              </div>
-            </div>
-            <div class="fav-item-actions" style="display: flex; gap: 0.45rem;">
-              <button type="button" class="btn-sm" onclick="copyComboText(favorites[${idx}])">
-                📋 Salin
-              </button>
-              <button type="button" class="btn-sm btn-danger" onclick="removeFavorite(${idx})">
-                ✕ Hapus
-              </button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function triggerPrintOrPdf(mode) {
-      if (mode === "favorites" && favorites.length === 0) {
-        showToast("Daftar favorit masih kosong untuk dicetak atau disimpan ke PDF.");
-        return;
-      }
-
-      const originalTitle = document.title;
-      const fileBaseName =
-        mode === "main" && currentMainCombo
-          ? `Nama-Jawa-${currentMainCombo.fullName.replace(/\s+/g, "-")}`
-          : "Daftar-Nama-Jawa-Tersimpan";
-
-      document.title = fileBaseName;
-
-      // Bangun dokumen HTML bersih siap cetak / Save as PDF (100% offline)
-      const buildPrintableHtml = () => {
-        const items =
-          mode === "main" && currentMainCombo
-            ? [currentMainCombo, ...currentAlternatives]
-            : favorites;
-
-        const cardsHtml = items
-          .map((item, idx) => {
-            const label =
-              mode === "main"
-                ? idx === 0
-                  ? "REKOMENDASI UTAMA"
-                  : `ALTERNATIF ${idx}`
-                : `NAMA TERSIMPAN #${idx + 1}`;
-            const aksaraFull = formatCleanAksaraName(
-              buildScriptoContinuaAksara(item.words)
-            );
-            const wordsHtml = item.words
-              .map(
-                (w, i) => `
-                <div class="w-col">
-                  <div class="w-pos">Kata ${i + 1}</div>
-                  <div class="w-lat">${w.word}</div>
-                  <div class="w-aks">${formatCleanAksaraName(
-                    w.aksara || latinToAksaraSimplified(w.word)
-                  )}</div>
-                  <div class="w-mean">${w.meaning}.</div>
-                  <div class="w-src">${w.sourceLabel}</div>
-                </div>`
-              )
-              .join("");
-
-            return `
-              <section class="p-card ${idx === 0 && mode === "main" ? "p-main" : ""}">
-                <div class="p-badge">${label}</div>
-                <h2 class="p-name">${item.fullName}</h2>
-                <div class="p-aksara">${aksaraFull}</div>
-                <div class="w-grid">${wordsHtml}</div>
-                <div class="p-phil">
-                  <strong>Rangkaian Makna &amp; Doa:</strong> ${item.philosophy}
-                </div>
-              </section>`;
-          })
-          .join("");
-
-        return `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>${fileBaseName}</title>
-  <style>
-    body { font-family: Georgia, serif; color: #2C1A11; margin: 24px; line-height: 1.5; }
-    header { text-align: center; border-bottom: 2px solid #B8860B; padding-bottom: 12px; margin-bottom: 20px; }
-    header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
-    header p { margin: 4px 0 0; font-size: 13px; color: #6D442E; }
-    .p-card { border: 1px solid #DECDB7; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; page-break-inside: avoid; }
-    .p-main { border: 2px solid #B8860B; background: #FFFDF8; }
-    .p-badge { font-family: sans-serif; font-size: 10px; font-weight: bold; color: #B8860B; letter-spacing: 1px; }
-    .p-name { margin: 4px 0; font-size: 21px; }
-    .p-aksara { font-size: 19px; color: #4A2C1D; background: #FAF3E4; padding: 6px 10px; border-radius: 6px; margin-bottom: 10px; }
-    .w-grid { display: table; width: 100%; table-layout: fixed; margin-bottom: 10px; }
-    .w-col { display: table-cell; border: 1px solid #EFE2C6; padding: 8px; vertical-align: top; }
-    .w-pos { font-family: sans-serif; font-size: 10px; color: #8C6A56; text-transform: uppercase; }
-    .w-lat { font-weight: bold; font-size: 14px; margin: 2px 0; }
-    .w-aks { font-size: 14px; color: #6D442E; margin-bottom: 4px; }
-    .w-mean { font-family: sans-serif; font-size: 12px; margin-bottom: 4px; }
-    .w-src { font-family: sans-serif; font-size: 10px; color: #9E7208; }
-    .p-phil { font-size: 13px; background: #FAF5EA; border-left: 4px solid #B8860B; padding: 8px 12px; }
-    @media print { body { margin: 10mm; } }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>BUAT NAMA JAWA — ASMA KINARYA JAPA</h1>
-    <p>Paugeran Simplified KAJ I Yogyakarta 2021 (Scripto Continua) • Pustaka Bausastra &amp; Jawa Kuno</p>
-  </header>
-  ${cardsHtml}
-  <script>
-    window.onload = function() {
-      setTimeout(function() { window.print(); }, 200);
-    };
-  <\/script>
-</body>
-</html>`;
-      };
-
-      const printableHtml = buildPrintableHtml();
-
-      // 1. Coba cetak melalui hidden iframe agar bebas gangguan UI & bekerja di mode preview
-      try {
-        let printFrame = document.getElementById("offline-print-frame");
-        if (printFrame) printFrame.remove();
-
-        printFrame = document.createElement("iframe");
-        printFrame.id = "offline-print-frame";
-        printFrame.style.position = "fixed";
-        printFrame.style.right = "0";
-        printFrame.style.bottom = "0";
-        printFrame.style.width = "0";
-        printFrame.style.height = "0";
-        printFrame.style.border = "0";
-        document.body.appendChild(printFrame);
-
-        const frameDoc = printFrame.contentWindow.document;
-        frameDoc.open();
-        frameDoc.write(printableHtml);
-        frameDoc.close();
-
-        printFrame.contentWindow.focus();
-        printFrame.contentWindow.print();
-        showToast("🖨 Membuka dialog Cetak / Save as PDF...");
-      } catch (err) {
-        // 2. Fallback langsung menggunakan window.print()
-        try {
-          window.print();
-        } catch (e) {
-          // 3. Fallback unduh berkas HTML siap cetak PDF jika iframe sandbox melarang print()
-          const blob = new Blob([printableHtml], { type: "text/html;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `${fileBaseName}-Siap-Cetak-PDF.html`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast("📄 Dokumen siap cetak/PDF diunduh (buka lalu tekan Ctrl+P → Save as PDF).");
-        }
-      } finally {
-        setTimeout(() => {
-          document.title = originalTitle;
-        }, 600);
-      }
-    }
-
-    function exportFavoritesTxt() {
-      if (favorites.length === 0) {
-        showToast("Daftar favorit masih kosong untuk diunduh.");
-        return;
-      }
-
-      const header =
-        "========================================================\n" +
-        "DAFTAR NAMA JAWA PILIHAN (BUAT NAMA JAWA - FULL OFFLINE)\n" +
-        "Rujukan: Bausastra Jawa & Kamus Jawa Kuno (Zoetmulder)\n" +
-        "========================================================\n\n";
-
-      const body = favorites
-        .map((fav, idx) => `[${idx + 1}] ${formatComboForShare(fav)}\n--------------------------------------------------------`)
-        .join("\n\n");
-
-      const blob = new Blob([header + body], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "Daftar-Nama-Jawa-Pilihan.txt";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast("⬇ File Daftar-Nama-Jawa-Pilihan.txt berhasil diunduh!");
-    }
-
-    /**
-     * ============================================================================
-     * GLOSARIUM / KAMUS PUSTAKA TERVALIDASI
-     * ============================================================================
-     */
     function renderGlossary() {
-      const searchQuery = document.getElementById("glossary-search").value.trim().toLowerCase();
-      const genderFilter = document.getElementById("glossary-gender-filter").value;
-      const sourceFilter = document.getElementById("glossary-source-filter").value;
+      const search = document.getElementById("glossary-search").value.trim().toLowerCase();
+      const gender = document.getElementById("glossary-gender-filter").value;
+      const source = document.getElementById("glossary-source-filter").value;
 
       const filtered = JAVANESE_LEXICON.filter(item => {
-        const matchText =
-          !searchQuery ||
-          item.word.toLowerCase().includes(searchQuery) ||
-          item.meaning.toLowerCase().includes(searchQuery);
-        const matchGender = genderFilter === "all" || item.gender === genderFilter;
-        const matchSource = sourceFilter === "all" || item.sourceType === sourceFilter;
-        return matchText && matchGender && matchSource;
-      }).sort((a, b) => a.word.localeCompare(b.word));
+        const matchSearch =
+          !search ||
+          item.word.toLowerCase().includes(search) ||
+          item.meaning.toLowerCase().includes(search);
+        const matchGender = gender === "all" || item.gender === gender;
+        const matchSource = source === "all" || item.sourceType === source;
+        return matchSearch && matchGender && matchSource;
+      });
 
       document.getElementById("glossary-result-info").textContent =
-        `Menampilkan ${filtered.length} dari ${JAVANESE_LEXICON.length} kosakata pustaka Jawa tervalidasi.`;
+        `Menampilkan ${filtered.length} dari ${JAVANESE_LEXICON.length} kosakata tervalidasi.`;
 
-      const listEl = document.getElementById("glossary-list");
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<p style="color: var(--sogan-muted); font-style: italic;">Tidak ada kata yang cocok dengan pencarian Anda.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered
+      document.getElementById("glossary-list").innerHTML = filtered
         .map(
           item => `
           <div class="lexicon-item">
             <div>
               <div class="lexicon-top">
-                <div>
-                  <span class="lexicon-word">${item.word}</span>
-                  <div class="aksara-word-sub" style="margin-bottom: 0;">${formatCleanAksaraName(item.aksara)}</div>
-                </div>
-                <span class="lexicon-gender">${
-                  item.gender === "kakung"
-                    ? "Kakung"
-                    : item.gender === "putri"
-                    ? "Putri"
-                    : "Netral"
-                }</span>
+                <span class="lexicon-word">${item.word}</span>
+                <span class="lexicon-gender">${capitalizeWord(item.gender)}</span>
               </div>
+              <div class="aksara-word-sub">${formatCleanAksaraName(item.aksara)}</div>
               <p class="lexicon-meaning">${item.meaning}.</p>
             </div>
             <div class="lexicon-footer">📚 ${item.sourceLabel}</div>
@@ -2450,12 +2210,517 @@
         .join("");
     }
 
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        favorites = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        favorites = [];
+      }
+      renderFavorites();
+    }
+
+    function persistFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      } catch (e) {
+        // Abaikan jika penyimpanan lokal dibatasi
+      }
+      renderFavorites();
+    }
+
+    function saveComboToFavorites(combo) {
+      if (!combo) return;
+      if (favorites.some(f => f.fullName === combo.fullName)) {
+        showToast("Nama tersebut sudah ada di daftar favorit.");
+        return;
+      }
+      favorites.unshift(combo);
+      persistFavorites();
+      showToast(`★ "${combo.fullName}" disimpan ke favorit!`);
+    }
+
+    window.removeFavorite = function (idx) {
+      favorites.splice(idx, 1);
+      persistFavorites();
+      showToast("Nama dihapus dari favorit.");
+    };
+
+    function renderFavorites() {
+      const badge = document.getElementById("fav-count-badge");
+      if (badge) badge.textContent = favorites.length;
+
+      const container = document.getElementById("favorites-container");
+      if (!container) return;
+
+      if (favorites.length === 0) {
+        container.innerHTML = `<div class="fav-empty">Belum ada nama yang disimpan. Klik "★ Simpan ke Favorit" pada nama pilihan Anda.</div>`;
+        return;
+      }
+
+      container.innerHTML = favorites
+        .map(
+          (fav, idx) => `
+          <div class="fav-item">
+            <div style="flex: 1;">
+              <div style="font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--sogan-dark);">${fav.fullName}</div>
+              <div class="aksara-word-sub">${buildScriptoContinuaAksara(fav.words)}</div>
+              <p style="font-size: 0.9rem; color: #3D2B1F; margin-top: 0.2rem;">${fav.philosophy}</p>
+            </div>
+            <div class="fav-item-actions" style="display: flex; gap: 0.45rem;">
+              <button type="button" class="btn-sm" onclick='copyComboText(${JSON.stringify(fav).replace(/'/g, "&#39;")})'>📋 Salin</button>
+              <button type="button" class="btn-sm btn-danger" onclick="removeFavorite(${idx})">🗑 Hapus</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function exportFavoritesTxt() {
+      if (favorites.length === 0) {
+        showToast("Belum ada nama favorit untuk diunduh.");
+        return;
+      }
+      const lines = favorites.map((fav, idx) => {
+        const aksara = buildScriptoContinuaAksara(fav.words);
+        return `${idx + 1}. ${fav.fullName}\n   Aksara Jawa: ${aksara}\n   Makna: ${fav.philosophy}\n`;
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "daftar-nama-jawa-favorit.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("⬇ Daftar favorit berhasil diunduh (.TXT).");
+    }
+
+    function triggerPrintOrPdf(mode) {
+      try {
+        window.print();
+      } catch (e) {
+        showToast("Gunakan Ctrl+P / Cmd+P untuk mencetak atau menyimpan sebagai PDF.");
+      }
+    }
+
     /**
      * ============================================================================
-     * INISIALISASI EVENT & TAB NAVIGASI
+     * FITUR ANALISIS & ARTI NAMA DARI KORPUS (OFFLINE)
      * ============================================================================
      */
+    const EXTRA_ROOT_LEXICON = [
+      { root: "surya", meaning: "matahari yang menerangi kehidupan", phrase: "memancarkan terang kebaikan bagai surya", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "kusumo", meaning: "bunga mulia lambang keluhuran", phrase: "menebarkan keharuman budi luhur", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "hadiningrat", meaning: "keluhuran dan kemuliaan dunia", phrase: "menjunjung keluhuran martabat keluarga", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "ningrat", meaning: "keluhuran budi dan martabat terhormat", phrase: "menjaga kehormatan dan keluhuran budi", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "wardhana", meaning: "pertumbuhan, kemakmuran, dan kemajuan", phrase: "tumbuh berkembang dalam kemakmuran dan kebajikan", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "wardhani", meaning: "yang memuliakan, mengembangkan, dan menyuburkan kebajikan", phrase: "senantiasa memuliakan dan menumbuhkan kebajikan", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "wardani", meaning: "kesucian hati dan kemuliaan budi", phrase: "memelihara kesucian hati dan kemuliaan", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "satya", meaning: "kesetiaan, kejujuran, dan ketulusan pada kebenaran", phrase: "teguh memegang kesetiaan dan kejujuran", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "jahnawi", meaning: "sungai suci (Gangga) pembawa berkah dan kesucian", phrase: "mengalirkan kesucian hati dan keberkahan hidup", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "siwi", meaning: "anak atau keturunan yang berbakti dan memuliakan", phrase: "menjadi keturunan yang berbakti dan memuliakan sesama", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "pranata", meaning: "tatanan yang harmonis dan bijaksana", phrase: "menata kehidupan dengan bijaksana dan selaras", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "saputra", meaning: "putra utama penerus kebajikan keluarga", phrase: "menjadi putra utama penerus keluhuran keluarga", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "saputri", meaning: "putri utama permata keluhuran keluarga", phrase: "menjadi putri utama kebanggaan keluarga", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "putra", meaning: "anak laki-laki penerus harapan keluarga", phrase: "menjadi penerus harapan luhur keluarga", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "putri", meaning: "anak perempuan permata hati keluarga", phrase: "menjadi permata hati penerus kemuliaan", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "agung", meaning: "besar jiwa, luhur, dan mulia", phrase: "berjiwa besar, agung, dan mulia", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "bagas", meaning: "sehat kuat lahir batin serta tangguh", phrase: "dianugerahi kesehatan, kekuatan, dan ketangguhan", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "handayani", meaning: "memberi daya kekuatan dan dorongan kebaikan", phrase: "memberi daya semangat dan kebaikan bagi sesama", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "purnomo", meaning: "bulan purnama yang utuh dan bercahaya", phrase: "memancarkan cahaya keutuhan hidup bagai purnama", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "susilo", meaning: "berakhlak baik, beradab, dan santun", phrase: "beradab luhur dan santun perilaku hidupnya", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "sentosa", meaning: "damai, kuat, dan sejahtera lahir batin", phrase: "hidup damai, kuat, dan sejahtera", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "herlambang", meaning: "pertanda keluhuran dan kewibawaan", phrase: "menjadi pertanda keluhuran dan kewibawaan", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "setiawan", meaning: "insan yang teguh memegang kesetiaan", phrase: "teguh memegang kesetiaan dan amanah", source: "Bausastra Jawa (Poerwadarminta)" },
+      { root: "pratama", meaning: "yang pertama, utama, dan terunggul", phrase: "menjadi insan yang utama dan terunggul", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "mahendra", meaning: "pemimpin agung yang gagah dan bijaksana", phrase: "berjiwa pemimpin agung yang gagah dan bijak", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "bhatara", meaning: "pelindung yang mulia dan dihormati", phrase: "menjadi pelindung mulia bagi sesama", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "dharma", meaning: "kebenaran sejati, kebajikan, dan kewajiban suci", phrase: "menegakkan kebenaran dan kebajikan hidup", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "amarta", meaning: "kehidupan abadi dan keberkahan yang tak putus", phrase: "dilimpahi keberkahan hidup yang lestari", source: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)" },
+      { root: "akbar", meaning: "maha besar, agung jiwa dan cita-citanya", phrase: "berjiwa besar dan mulia cita-citanya", source: "Adopsi Arab – Jawa" },
+      { root: "syifa", meaning: "penawar, penyembuh, dan penyejuk jiwa", phrase: "menjadi penyejuk dan penyembuh hati sesama", source: "Adopsi Arab – Jawa" },
+      { root: "rizal", meaning: "insan terpuji yang penuh keberkahan", phrase: "tumbuh menjadi insan terpuji dan penuh berkah", source: "Adopsi Arab – Jawa" },
+      { root: "maria", meaning: "cahaya bintang yang penuh kasih dan kesucian", phrase: "memancarkan kasih sayang dan kesucian hati", source: "Adopsi Eropa – Jawa" },
+      { root: "daniel", meaning: "keadilan Tuhan yang membimbing kebenaran", phrase: "menjunjung tinggi keadilan dan kebenaran", source: "Adopsi Eropa – Jawa" }
+    ];
+
+    function resolveWordMeaningFromCorpus(rawWord, index) {
+      const cleanWord = capitalizeWord(rawWord.replace(/[^a-zA-Z'-]/g, ""));
+      const lower = cleanWord.toLowerCase();
+      const aksara = latinToAksaraSimplified(cleanWord);
+
+      // 1. Pencocokan persis pada JAVANESE_LEXICON
+      const exactLex = JAVANESE_LEXICON.find(item => item.word.toLowerCase() === lower);
+      if (exactLex) {
+        return {
+          word: cleanWord,
+          aksara: formatCleanAksaraName(exactLex.aksara || aksara),
+          gender: exactLex.gender,
+          theme: exactLex.theme,
+          sourceType: exactLex.sourceType,
+          sourceLabel: exactLex.sourceLabel,
+          meaning: exactLex.meaning,
+          phrase: exactLex.phrase
+        };
+      }
+
+      // 2. Pencocokan persis pada EXTRA_ROOT_LEXICON
+      const exactRoot = EXTRA_ROOT_LEXICON.find(r => r.root === lower);
+      if (exactRoot) {
+        return {
+          word: cleanWord,
+          aksara,
+          gender: "netral",
+          theme: "kesejahteraan",
+          sourceType: "kuno",
+          sourceLabel: exactRoot.source,
+          meaning: capitalizeWord(exactRoot.meaning),
+          phrase: exactRoot.phrase
+        };
+      }
+
+      // 3. Pencocokan multi-akar kata (kata majemuk seperti Satyawardhani)
+      const matchedParts = [];
+      const seenRoots = new Set();
+
+      EXTRA_ROOT_LEXICON.forEach(r => {
+        if (r.root.length >= 4 && lower.includes(r.root) && !seenRoots.has(r.root)) {
+          seenRoots.add(r.root);
+          matchedParts.push({
+            pos: lower.indexOf(r.root),
+            label: capitalizeWord(r.root),
+            meaning: r.meaning,
+            phrase: r.phrase,
+            source: r.source
+          });
+        }
+      });
+
+      JAVANESE_LEXICON.forEach(item => {
+        const key = item.word.toLowerCase();
+        if (key.length >= 4 && lower.includes(key) && !seenRoots.has(key)) {
+          seenRoots.add(key);
+          matchedParts.push({
+            pos: lower.indexOf(key),
+            label: item.word,
+            meaning: item.meaning.toLowerCase(),
+            phrase: item.phrase,
+            source: item.sourceLabel
+          });
+        }
+      });
+
+      if (matchedParts.length > 0) {
+        matchedParts.sort((a, b) => a.pos - b.pos);
+        const uniqueSources = [...new Set(matchedParts.map(p => p.source))].join(" & ");
+        const meaningText =
+          "Paduan unsur " +
+          matchedParts.map(p => `"${p.label}" (${p.meaning})`).join(" + ");
+        const phraseText = matchedParts.map(p => p.phrase).join(" serta ");
+
+        return {
+          word: cleanWord,
+          aksara,
+          gender: "netral",
+          theme: "kesejahteraan",
+          sourceType: "kuno",
+          sourceLabel: `Analisis Akar Kata • ${uniqueSources}`,
+          meaning: meaningText,
+          phrase: phraseText
+        };
+      }
+
+      // 4. Cadangan jika kata di luar korpus inti
+      return {
+        word: cleanWord,
+        aksara,
+        gender: "netral",
+        theme: "keteguhan",
+        sourceType: "bausastra",
+        sourceLabel: "Nama Diri / Identitas Keluarga",
+        meaning: `Identitas nama diri / trah keluarga "${cleanWord}" yang menjadi pengikat asal-usul dan doa orang tua`,
+        phrase: `menjaga kehormatan serta meneruskan keluhuran keluarga ${cleanWord}`
+      };
+    }
+
+    function analyzeCustomName() {
+      const input = document.getElementById("analyze-name-input");
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) {
+        showToast("Silakan masukkan nama yang ingin diartikan.");
+        return;
+      }
+
+      const tokens = raw.split(/\s+/).filter(Boolean);
+      const resolvedWords = tokens.map((tok, idx) => resolveWordMeaningFromCorpus(tok, idx));
+      const fullName = resolvedWords.map(w => w.word).join(" ");
+      const aksara = buildScriptoContinuaAksara(resolvedWords);
+      const philosophy = synthesizePhilosophy(resolvedWords, "netral");
+
+      currentAnalyzedCombo = {
+        fullName,
+        words: resolvedWords,
+        gender: "netral",
+        theme: "all",
+        philosophy
+      };
+
+      document.getElementById("analyzer-full-name").textContent = fullName;
+      document.getElementById("analyzer-aksara-jawa").textContent = aksara;
+      document.getElementById("analyzer-word-breakdown").innerHTML = resolvedWords
+        .map(
+          (w, idx) => `
+          <div class="word-box">
+            <div>
+              <div class="word-position">Unsur Kata ${idx + 1}</div>
+              <div class="word-term">${w.word}</div>
+              <div class="aksara-word-sub">${formatCleanAksaraName(w.aksara || latinToAksaraSimplified(w.word))}</div>
+              <p class="word-meaning">${w.meaning}.</p>
+            </div>
+            <div class="word-source">📚 ${w.sourceLabel}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("analyzer-philosophy-text").textContent = philosophy;
+      document.getElementById("analyzer-result-area").style.display = "block";
+    }
+
+    function switchTab(target) {
+      const btn = document.querySelector(`.tab-btn[data-tab="${target}"]`);
+      if (btn) btn.click();
+    }
+
+    function loadAdminCustomLexicon() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CUSTOM_LEXICON_KEY);
+        adminCustomLexicon = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        adminCustomLexicon = [];
+      }
+      adminCustomLexicon.forEach(item => {
+        if (!JAVANESE_LEXICON.some(l => l.word.toLowerCase() === item.word.toLowerCase())) {
+          JAVANESE_LEXICON.push(item);
+        }
+      });
+    }
+
+    function saveAdminCustomLexicon() {
+      try {
+        localStorage.setItem(ADMIN_CUSTOM_LEXICON_KEY, JSON.stringify(adminCustomLexicon));
+      } catch (e) {
+        // Abaikan jika penyimpanan dibatasi
+      }
+      renderAdminDashboard();
+    }
+
+    window.mergeCloudAdminLexicon = function (cloudItems) {
+      if (!Array.isArray(cloudItems)) return;
+      let changed = false;
+      cloudItems.forEach(item => {
+        const existsCustom = adminCustomLexicon.some(
+          c => c.word.toLowerCase() === item.word.toLowerCase()
+        );
+        if (!existsCustom) {
+          adminCustomLexicon.push(item);
+          changed = true;
+        }
+        const existsMain = JAVANESE_LEXICON.some(
+          l => l.word.toLowerCase() === item.word.toLowerCase()
+        );
+        if (!existsMain) {
+          JAVANESE_LEXICON.push(item);
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveAdminCustomLexicon();
+        renderGlossary();
+      }
+    };
+
+    function renderAdminDashboard() {
+      const statTotal = document.getElementById("admin-stat-total");
+      const statCustom = document.getElementById("admin-stat-custom");
+      const statFavs = document.getElementById("admin-stat-favs");
+      const glossaryCountBadge = document.getElementById("glossary-count-badge");
+      if (statTotal) statTotal.textContent = JAVANESE_LEXICON.length;
+      if (statCustom) statCustom.textContent = adminCustomLexicon.length;
+      if (statFavs) statFavs.textContent = favorites.length;
+      if (glossaryCountBadge) glossaryCountBadge.textContent = JAVANESE_LEXICON.length;
+
+      const listEl = document.getElementById("admin-custom-list");
+      if (!listEl) return;
+      if (adminCustomLexicon.length === 0) {
+        listEl.innerHTML = `<div class="fav-empty" style="padding: 1.25rem;">Belum ada kosakata tambahan admin.</div>`;
+        return;
+      }
+      listEl.innerHTML = adminCustomLexicon
+        .map(
+          (item, idx) => `
+          <div class="fav-item" style="margin-bottom: 0.65rem; padding: 0.85rem;">
+            <div>
+              <strong>${item.word}</strong> <span style="color: var(--sogan-muted);">(${formatCleanAksaraName(item.aksara)})</span>
+              <div style="font-size: 0.86rem; color: #3D2B1F;">${item.meaning} — <em>${item.sourceLabel}</em></div>
+            </div>
+            <button type="button" class="btn-sm btn-danger" onclick="deleteAdminWord(${idx})">🗑 Hapus</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById("admin-login-error").style.display = "none";
+      document.getElementById("admin-password-input").value = "";
+      document.getElementById("admin-login-modal").classList.add("open");
+      setTimeout(() => document.getElementById("admin-password-input").focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("admin-login-modal").classList.remove("open");
+    }
+
+    function submitAdminLogin() {
+      const pass = document.getElementById("admin-password-input").value;
+      if (pass === ADMIN_DEFAULT_PASS) {
+        isAdminLoggedIn = true;
+        closeAdminLoginModal();
+        document.getElementById("landing-page").classList.add("hidden");
+        const adminTabBtn = document.getElementById("tab-btn-admin");
+        if (adminTabBtn) {
+          adminTabBtn.style.display = "flex";
+          adminTabBtn.click();
+        }
+        renderAdminDashboard();
+        showToast("Selamat datang di Dasbor Khusus Admin.");
+      } else {
+        document.getElementById("admin-login-error").style.display = "block";
+      }
+    }
+
+    window.deleteAdminWord = async function (idx) {
+      const target = adminCustomLexicon[idx];
+      if (!target) return;
+      adminCustomLexicon.splice(idx, 1);
+      const lexIdx = JAVANESE_LEXICON.findIndex(
+        l => l.word.toLowerCase() === target.word.toLowerCase() && l.isAdminAdded
+      );
+      if (lexIdx !== -1) JAVANESE_LEXICON.splice(lexIdx, 1);
+      saveAdminCustomLexicon();
+      renderGlossary();
+      if (typeof window.deleteAdminWordFromCloud === "function") {
+        await window.deleteAdminWordFromCloud(target.word);
+      }
+      showToast(`Kosakata "${target.word}" dihapus (offline & online).`);
+    };
+
     document.addEventListener("DOMContentLoaded", () => {
+      loadAdminCustomLexicon();
+
+      document.getElementById("btn-enter-user").addEventListener("click", () => {
+        document.getElementById("landing-page").classList.add("hidden");
+      });
+
+      document.getElementById("btn-admin-export-json").addEventListener("click", () => {
+        if (adminCustomLexicon.length === 0) {
+          showToast("Belum ada kosakata tambahan admin untuk diekspor.");
+          return;
+        }
+        const blob = new Blob([JSON.stringify(adminCustomLexicon, null, 2)], {
+          type: "application/json;charset=utf-8"
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kosakata-admin-nama-jawa.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("⬇ File JSON kosakata admin berhasil diunduh.");
+      });
+
+      document.getElementById("btn-admin-add-word").addEventListener("click", async () => {
+        const rawWord = document.getElementById("admin-word-input").value.trim();
+        const rawAksara = document.getElementById("admin-aksara-input").value.trim();
+        const gender = document.getElementById("admin-gender-input").value;
+        const sourceType = document.getElementById("admin-source-input").value;
+        const meaning = document.getElementById("admin-meaning-input").value.trim();
+        if (!rawWord || !meaning) {
+          showToast("Kata Latin dan Arti wajib diisi.");
+          return;
+        }
+        const word = capitalizeWord(rawWord);
+        if (JAVANESE_LEXICON.some(l => l.word.toLowerCase() === word.toLowerCase())) {
+          showToast(`Kata "${word}" sudah ada di leksikon.`);
+          return;
+        }
+        const sourceLabels = {
+          bausastra: "Bausastra Jawa (Poerwadarminta)",
+          kuno: "Kamus Jawa Kuno / Sanskerta (Zoetmulder)",
+          arab: "Adopsi Arab – Jawa",
+          eropa: "Adopsi Eropa – Jawa"
+        };
+        const newItem = {
+          word,
+          aksara: formatCleanAksaraName(rawAksara || latinToAksaraSimplified(word)),
+          gender,
+          theme: "kesejahteraan",
+          sourceType,
+          sourceLabel: sourceLabels[sourceType] || "Tambahan Admin",
+          meaning,
+          phrase: `memancarkan makna ${meaning.toLowerCase()}`,
+          isAdminAdded: true
+        };
+        adminCustomLexicon.push(newItem);
+        JAVANESE_LEXICON.push(newItem);
+        saveAdminCustomLexicon();
+        renderGlossary();
+        let syncedOnline = false;
+        if (typeof window.syncAdminWordToCloud === "function") {
+          syncedOnline = await window.syncAdminWordToCloud(newItem);
+        }
+        document.getElementById("admin-word-input").value = "";
+        document.getElementById("admin-aksara-input").value = "";
+        document.getElementById("admin-meaning-input").value = "";
+        showToast(
+          syncedOnline
+            ? `✓ "${word}" tersimpan otomatis (Offline & Online)!`
+            : `✓ "${word}" tersimpan otomatis di lokal (Offline)!`
+        );
+      });
+
+      document.getElementById("btn-open-admin-login").addEventListener("click", openAdminLoginModal);
+      document.getElementById("btn-header-admin").addEventListener("click", () => {
+        if (isAdminLoggedIn) {
+          const adminTabBtn = document.getElementById("tab-btn-admin");
+          if (adminTabBtn) adminTabBtn.click();
+        } else {
+          openAdminLoginModal();
+        }
+      });
+      document.getElementById("btn-back-landing").addEventListener("click", () => {
+        document.getElementById("landing-page").classList.remove("hidden");
+      });
+      document.getElementById("btn-cancel-admin-login").addEventListener("click", closeAdminLoginModal);
+      document.getElementById("btn-submit-admin-login").addEventListener("click", submitAdminLogin);
+      document.getElementById("admin-password-input").addEventListener("keydown", e => {
+        if (e.key === "Enter") submitAdminLogin();
+      });
+      document.getElementById("btn-admin-logout").addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        const adminTabBtn = document.getElementById("tab-btn-admin");
+        if (adminTabBtn) adminTabBtn.style.display = "none";
+        document.querySelector('.tab-btn[data-tab="generator"]').click();
+        showToast("Anda telah keluar dari Mode Admin.");
+      });
+
       // Perbarui badge jumlah kosakata tertanam secara aman
       const totalVocabBadge = document.getElementById("total-vocab-badge");
       if (totalVocabBadge) {
@@ -2500,6 +2765,18 @@
         triggerPrintOrPdf("main");
       });
 
+      // Fitur Artikan Nama (Analyzer)
+      document.getElementById("btn-analyze-name").addEventListener("click", analyzeCustomName);
+      document.getElementById("analyze-name-input").addEventListener("keydown", e => {
+        if (e.key === "Enter") analyzeCustomName();
+      });
+      document.getElementById("btn-save-analyzed").addEventListener("click", () => {
+        if (currentAnalyzedCombo) saveComboToFavorites(currentAnalyzedCombo);
+      });
+      document.getElementById("btn-copy-analyzed").addEventListener("click", () => {
+        if (currentAnalyzedCombo) copyComboText(currentAnalyzedCombo);
+      });
+
       // Filter Glosarium
       document.getElementById("glossary-search").addEventListener("input", renderGlossary);
       document.getElementById("glossary-gender-filter").addEventListener("change", renderGlossary);
@@ -2520,6 +2797,7 @@
       // Muat data awal
       loadFavorites();
       renderGlossary();
+      renderAdminDashboard();
       generateNames();
     });
   </script>
