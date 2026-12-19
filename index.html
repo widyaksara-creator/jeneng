@@ -2518,8 +2518,15 @@
         adminCustomLexicon = [];
       }
       adminCustomLexicon.forEach(item => {
-        if (!JAVANESE_LEXICON.some(l => l.word.toLowerCase() === item.word.toLowerCase())) {
+        const key = item.word.toLowerCase();
+        const existingIdx = JAVANESE_LEXICON.findIndex(l => l.word.toLowerCase() === key);
+        if (existingIdx !== -1) {
+          JAVANESE_LEXICON[existingIdx] = { ...JAVANESE_LEXICON[existingIdx], ...item };
+        } else {
           JAVANESE_LEXICON.push(item);
+        }
+        if (item.aksara) {
+          SPECIAL_AKSARA_LEXICON[key] = formatCleanAksaraName(item.aksara);
         }
       });
     }
@@ -2537,19 +2544,33 @@
       if (!Array.isArray(cloudItems)) return;
       let changed = false;
       cloudItems.forEach(item => {
-        const existsCustom = adminCustomLexicon.some(
-          c => c.word.toLowerCase() === item.word.toLowerCase()
+        const key = item.word.toLowerCase();
+        const customIdx = adminCustomLexicon.findIndex(
+          c => c.word.toLowerCase() === key
         );
-        if (!existsCustom) {
+        if (customIdx !== -1) {
+          const localTime = adminCustomLexicon[customIdx].updatedAt || 0;
+          const cloudTime = item.updatedAt || 0;
+          if (cloudTime >= localTime) {
+            adminCustomLexicon[customIdx] = item;
+            changed = true;
+          }
+        } else {
           adminCustomLexicon.push(item);
           changed = true;
         }
-        const existsMain = JAVANESE_LEXICON.some(
-          l => l.word.toLowerCase() === item.word.toLowerCase()
+        const mainIdx = JAVANESE_LEXICON.findIndex(
+          l => l.word.toLowerCase() === key
         );
-        if (!existsMain) {
+        if (mainIdx !== -1) {
+          JAVANESE_LEXICON[mainIdx] = { ...JAVANESE_LEXICON[mainIdx], ...item };
+          changed = true;
+        } else {
           JAVANESE_LEXICON.push(item);
           changed = true;
+        }
+        if (item.aksara) {
+          SPECIAL_AKSARA_LEXICON[key] = formatCleanAksaraName(item.aksara);
         }
       });
       if (changed) {
@@ -2715,17 +2736,19 @@
           sourceLabel: sourceLabels[sourceType] || "Tambahan Admin",
           meaning,
           phrase: `memancarkan makna ${meaning.toLowerCase()}`,
-          isAdminAdded: true
+          isAdminAdded: true,
+          updatedAt: Date.now()
         };
 
         if (editingAdminIndex >= 0 && adminCustomLexicon[editingAdminIndex]) {
           const oldWord = adminCustomLexicon[editingAdminIndex].word;
           adminCustomLexicon[editingAdminIndex] = newItem;
           const lexIdx = JAVANESE_LEXICON.findIndex(
-            l => l.word.toLowerCase() === oldWord.toLowerCase() && l.isAdminAdded
+            l => l.word.toLowerCase() === oldWord.toLowerCase()
           );
           if (lexIdx !== -1) JAVANESE_LEXICON[lexIdx] = newItem;
           else JAVANESE_LEXICON.push(newItem);
+          SPECIAL_AKSARA_LEXICON[word.toLowerCase()] = newItem.aksara;
 
           saveAdminCustomLexicon();
           renderGlossary();
@@ -2749,12 +2772,30 @@
           return;
         }
 
-        if (JAVANESE_LEXICON.some(l => l.word.toLowerCase() === word.toLowerCase())) {
-          showToast(`Kata "${word}" sudah ada di leksikon.`);
-          return;
+        // Jika kata sudah ada di leksikon bawaan maupun tambahan admin, langsung perbarui (timpa)
+        const existingLexIdx = JAVANESE_LEXICON.findIndex(
+          l => l.word.toLowerCase() === word.toLowerCase()
+        );
+        const existingCustomIdx = adminCustomLexicon.findIndex(
+          c => c.word.toLowerCase() === word.toLowerCase()
+        );
+
+        if (existingLexIdx !== -1) {
+          JAVANESE_LEXICON[existingLexIdx] = {
+            ...JAVANESE_LEXICON[existingLexIdx],
+            ...newItem
+          };
+        } else {
+          JAVANESE_LEXICON.push(newItem);
         }
-        adminCustomLexicon.push(newItem);
-        JAVANESE_LEXICON.push(newItem);
+
+        if (existingCustomIdx !== -1) {
+          adminCustomLexicon[existingCustomIdx] = newItem;
+        } else {
+          adminCustomLexicon.push(newItem);
+        }
+
+        SPECIAL_AKSARA_LEXICON[word.toLowerCase()] = newItem.aksara;
         saveAdminCustomLexicon();
         renderGlossary();
         let syncedOnline = false;
@@ -2765,7 +2806,11 @@
         document.getElementById("admin-aksara-input").value = "";
         document.getElementById("admin-meaning-input").value = "";
         showToast(
-          syncedOnline
+          existingLexIdx !== -1
+            ? syncedOnline
+              ? `✓ Kata "${word}" berhasil disunting & disinkronkan (Offline & Online)!`
+              : `✓ Kata "${word}" berhasil disunting di lokal (Offline)!`
+            : syncedOnline
             ? `✓ "${word}" tersimpan otomatis (Offline & Online)!`
             : `✓ "${word}" tersimpan otomatis di lokal (Offline)!`
         );
