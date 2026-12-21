@@ -1076,14 +1076,18 @@
         🔐 Login Dasbor Admin
       </h3>
       <p style="font-size: 0.86rem; color: var(--sogan-muted); margin-bottom: 1rem;">
-        Masukkan kata sandi pengelola untuk mengakses dasbor manajemen leksikon.
+        Masuk menggunakan akun email &amp; kata sandi pengelola yang terdaftar di Firebase Authentication.
       </p>
+      <div class="form-group" style="margin-bottom: 0.75rem;">
+        <label for="admin-email-input">Email Admin</label>
+        <input type="email" id="admin-email-input" class="form-control" placeholder="admin@domain.com" autocomplete="username" />
+      </div>
       <div class="form-group" style="margin-bottom: 0.85rem;">
         <label for="admin-password-input">Kata Sandi Admin</label>
-        <input type="password" id="admin-password-input" class="form-control" placeholder="Masukkan password admin..." autocomplete="off" />
+        <input type="password" id="admin-password-input" class="form-control" placeholder="Masukkan kata sandi..." autocomplete="current-password" />
       </div>
       <p id="admin-login-error" style="color: var(--danger-red); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.85rem; display: none;">
-        Kata sandi tidak sesuai. Silakan coba lagi.
+        Email atau kata sandi tidak sesuai. Silakan coba lagi.
       </p>
       <div style="display: flex; gap: 0.6rem; justify-content: flex-end;">
         <button type="button" id="btn-cancel-admin-login" class="btn-secondary">Batal</button>
@@ -1490,9 +1494,11 @@
      * ============================================================================
      */
     let cloudDb = null;
+    let cloudAuth = null;
     let cloudUser = null;
     let cloudCollectionRef = null;
     let firestoreApi = null;
+    let authApi = null;
 
     function updateSyncBadge(text, isOnline) {
       const badge = document.getElementById("admin-sync-badge");
@@ -1516,29 +1522,27 @@
           measurementId: "G-R2EBENQ235"
         };
 
-        const firebaseConfig =
-          typeof __firebase_config !== "undefined"
-            ? JSON.parse(__firebase_config)
-            : defaultFirebaseConfig;
+        const firebaseConfig = defaultFirebaseConfig;
         const appId = typeof __app_id !== "undefined" ? __app_id : "buat-nama-jawa";
 
-        const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, fs] =
+        const [{ initializeApp }, authMod, fs] =
           await Promise.all([
             import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
             import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
             import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
           ]);
 
+        authApi = authMod;
         firestoreApi = fs;
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        cloudAuth = authMod.getAuth(app);
         cloudDb = fs.getFirestore(app);
 
         if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          const cred = await authMod.signInWithCustomToken(cloudAuth, __initial_auth_token);
           cloudUser = cred.user;
         } else {
-          const cred = await signInAnonymously(auth);
+          const cred = await authMod.signInAnonymously(cloudAuth);
           cloudUser = cred.user;
         }
 
@@ -1608,6 +1612,43 @@
       }
     };
 
+    window.signInAdminWithFirebase = async function (email, password) {
+      if (!cloudAuth || !authApi) {
+        return { ok: false, message: "Koneksi Firebase belum siap. Pastikan terhubung ke internet." };
+      }
+      try {
+        const cred = await authApi.signInWithEmailAndPassword(cloudAuth, email, password);
+        cloudUser = cred.user;
+        return { ok: true, user: cred.user };
+      } catch (err) {
+        const code = err && err.code ? err.code : "";
+        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          return { ok: false, message: "Email atau kata sandi salah. Pastikan sandi sama persis dengan yang didaftarkan di Firebase Users." };
+        }
+        if (code === "auth/unauthorized-domain") {
+          return { ok: false, message: "Domain ini belum diizinkan di Firebase Console → Authentication → Settings → Authorized domains." };
+        }
+        if (code === "auth/too-many-requests") {
+          return { ok: false, message: "Terlalu banyak percobaan gagal. Tunggu beberapa saat lalu coba lagi." };
+        }
+        if (code === "auth/network-request-failed") {
+          return { ok: false, message: "Koneksi ke Firebase gagal. Periksa jaringan internet Anda." };
+        }
+        return { ok: false, message: `Gagal login (${code || "unknown"}).` };
+      }
+    };
+
+    window.signOutAdminFromFirebase = async function () {
+      if (!cloudAuth || !authApi) return;
+      try {
+        await authApi.signOut(cloudAuth);
+        const cred = await authApi.signInAnonymously(cloudAuth);
+        cloudUser = cred.user;
+      } catch (e) {
+        // Abaikan jika gagal beralih kembali ke sesi anonim
+      }
+    };
+
     initCloudSync();
   </script>
 
@@ -1619,7 +1660,6 @@
      */
     const STORAGE_KEY = "buat_nama_jawa_favs_v1";
     const ADMIN_CUSTOM_LEXICON_KEY = "buat_nama_jawa_admin_lexicon_v1";
-    const ADMIN_DEFAULT_PASS = "wongsayuk";
     let isAdminLoggedIn = false;
     let adminCustomLexicon = [];
     let currentMainCombo = null;
@@ -2647,6 +2687,7 @@
 
     function openAdminLoginModal() {
       const modal = document.getElementById("admin-login-modal");
+      const emailInput = document.getElementById("admin-email-input");
       const input = document.getElementById("admin-password-input");
       const error = document.getElementById("admin-login-error");
       if (!modal) return;
@@ -2654,7 +2695,7 @@
       if (input) input.value = "";
       modal.classList.add("open");
       setTimeout(() => {
-        if (input) input.focus();
+        if (emailInput) emailInput.focus();
       }, 60);
     }
 
@@ -2663,11 +2704,38 @@
       if (modal) modal.classList.remove("open");
     }
 
-    function submitAdminLogin() {
+    async function submitAdminLogin() {
+      const emailInput = document.getElementById("admin-email-input");
       const input = document.getElementById("admin-password-input");
       const error = document.getElementById("admin-login-error");
+      const btn = document.getElementById("btn-submit-admin-login");
+      const email = emailInput ? emailInput.value.trim() : "";
       const val = input ? input.value.trim() : "";
-      if (val === ADMIN_DEFAULT_PASS) {
+
+      if (!email || !val) {
+        if (error) {
+          error.textContent = "Email dan kata sandi wajib diisi.";
+          error.style.display = "block";
+        }
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Memverifikasi...";
+      }
+
+      const res =
+        typeof window.signInAdminWithFirebase === "function"
+          ? await window.signInAdminWithFirebase(email, val)
+          : { ok: false, message: "Layanan autentikasi belum siap." };
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Masuk Dasbor";
+      }
+
+      if (res.ok) {
         isAdminLoggedIn = true;
         closeAdminLoginModal();
         const landing = document.getElementById("landing-page");
@@ -2680,7 +2748,10 @@
         renderAdminDashboard();
         showToast("Selamat datang di Dasbor Khusus Admin.");
       } else {
-        if (error) error.style.display = "block";
+        if (error) {
+          error.textContent = res.message || "Email atau kata sandi tidak sesuai.";
+          error.style.display = "block";
+        }
       }
     }
 
@@ -2830,11 +2901,11 @@
       });
       document.getElementById("btn-cancel-admin-login").addEventListener("click", closeAdminLoginModal);
       document.getElementById("btn-submit-admin-login").addEventListener("click", submitAdminLogin);
-      document.getElementById("admin-password-input").addEventListener("keydown", e => {
-        if (e.key === "Enter") submitAdminLogin();
-      });
-      document.getElementById("btn-admin-logout").addEventListener("click", () => {
+      document.getElementById("btn-admin-logout").addEventListener("click", async () => {
         isAdminLoggedIn = false;
+        if (typeof window.signOutAdminFromFirebase === "function") {
+          await window.signOutAdminFromFirebase();
+        }
         const adminTabBtn = document.getElementById("tab-btn-admin");
         if (adminTabBtn) adminTabBtn.style.display = "none";
         document.querySelector('.tab-btn[data-tab="generator"]').click();
